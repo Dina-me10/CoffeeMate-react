@@ -1,58 +1,38 @@
-import React from "react";
-import "../css/app.css";
-import { Box, Button, Container, Stack, Typography } from "@mui/material";
-import { RippleBadge } from "./MaterialTheme/styled";
-import { Link, Route, Switch } from "react-router-dom";
-import { Home } from "./screens/homePage";
-import { ProductsPage } from "./screens/productsPage";
-import { OrdersPage } from "./screens/ordersPage";
-import { UserPage } from "./screens/userPage";
-
-const RouterLink = Link as unknown as React.ComponentType<any>;
-const RouterSwitch = Switch as unknown as React.ComponentType<any>;
-const RouterRoute = Route as unknown as React.ComponentType<any>;
+import React from 'react';
+import { Box, Button, Container, Stack, Typography } from '@mui/material';
+import { Link, Route, Switch, useLocation } from 'react-router-dom';
+import { Home as HomePage } from './screens/homePage';
+import { ProductsPage } from './screens/productsPage';
+import { OrdersPage } from './screens/ordersPage';
+import { UserPage } from './screens/userPage';
+import { HomeNavbar } from './components/headers/HomeNavbar';
+import { OtherNavbar } from './components/headers/OtherNavbar';
+import { Footer } from './components/footer';
 
 function App() {
-  return (
-    <div>
-      <nav>
-        <ul>
-           <li>
-            <RouterLink to="/">HomePage</RouterLink>
-          </li>
-          <li>
-            <RouterLink to="/products">ProductsPage</RouterLink>
-          </li>
-          <li>
-            <RouterLink to="/orders">OrdersPage</RouterLink>
-          </li>
-          <li>
-            <RouterLink to="/member-page">UserPage</RouterLink>
-          </li>
-         
-        </ul>
-      </nav>
+  const location = useLocation();
+  console.log("location:", location);
 
-      {/* A <Switch> looks through its children <Route>s and
-          renders the first one that matches the current URL. */}
-      <RouterSwitch>
-        <RouterRoute path="/products">
+  return (
+    <>
+      {location.pathname === "/" ? <HomeNavbar /> : <OtherNavbar />}
+      <Switch>
+        <Route path="/products">
           <ProductsPage />
-        </RouterRoute>
-        <RouterRoute path="/orders">
+        </Route>
+        <Route path="/orders">
           <OrdersPage />
-        </RouterRoute>
-        <RouterRoute path="/member-page">
+        </Route>
+        <Route path="/member-page">
           <UserPage />
-        </RouterRoute>
-        <RouterRoute path="/">
-          <Home />
-        </RouterRoute>
-      </RouterSwitch>
-    </div>
+        </Route>
+        <Route path="/">
+          <HomePage />
+        </Route>
+      </Switch>
+      <Footer />
+    </>
   );
 }
-
-
 
 export default App;
