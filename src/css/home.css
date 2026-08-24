@@ -85,7 +85,8 @@
 }
 
 .sale .sale-cta {
-  text-align: center;
+  display: flex;
+  justify-content: flex-end;
   margin-top: 40px;
   padding-bottom: 60px;
 }
@@ -175,4 +176,71 @@
   color: #ffffff;
   opacity: 0.7;
   margin-top: 8px;
+}
+
+/** POPULAR DISHES **/
+
+.homepage .popular-dishes-frame {
+  width: 100%;
+  height: auto;
+  display: flex;
+  background: #ffffff;
+}
+
+.homepage .popular-dishes-frame .popular-section {
+  width: 100%;
+  margin-top: 60px;
+  margin-bottom: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.homepage .popular-dishes-frame .popular-section .category-title {
+  font-family: "Fraunces", serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #2b2b2b;
+}
+
+.homepage .popular-dishes-frame .popular-section .cards-frame {
+  width: 100%;
+  margin-top: 45px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.homepage .popular-dishes-frame .popular-section .cards-frame .card {
+  min-height: 300px;
+  width: 100%;
+  border-radius: 20px !important;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.homepage .popular-dishes-frame .popular-section .cards-frame .card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.2);
+}
+
+.homepage .popular-dishes-frame .popular-section .cards-frame .card-cover {
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.75) 0%,
+    rgba(0, 0, 0, 0.15) 55%,
+    rgba(0, 0, 0, 0) 100%
+  ) !important;
+}
+
+.homepage .popular-dishes-frame .popular-section .cards-frame .card-footer {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  padding: 10px 16px !important;
+  background: rgba(0, 0, 0, 0.85) !important;
 }

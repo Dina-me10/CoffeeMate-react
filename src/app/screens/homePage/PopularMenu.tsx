@@ -1,10 +1,90 @@
 import React from "react";
-import { Container } from "@mui/material";
+import { Box, Container, Stack } from "@mui/material";
+import Card from "@mui/joy/Card";
+import CardCover from "@mui/joy/CardCover";
+import CardContent from "@mui/joy/CardContent";
+import Typography from "@mui/joy/Typography";
+import { CssVarsProvider } from "@mui/joy/styles";
+import CardOverflow from "@mui/joy/CardOverflow";
+import VisibilityIcon from "@mui/icons-material/Visibility";
+import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
 
-export default function PopularDishes() {
+const list = [
+  { productName: "Caramel Latte", imagePath: "/img/sale1.jpg" },
+  { productName: "Cappuccino", imagePath: "/img/martin.webp" },
+  { productName: "Croissant", imagePath: "/img/sale2.jpg" },
+  { productName: "Iced Americano", imagePath: "/img/sale3.jpg" },
+  { productName: "Cold Brew", imagePath: "/img/rose.webp" },
+];
+
+export default function PopularMenu() {
   return (
-    <div className="popular-dishes">
-      <Container>PopularDishes</Container>
+    <div className="popular-dishes-frame">
+      <Container>
+        <Stack className="popular-section">
+          <Box className="category-title">Trending Menu</Box>
+
+          <Stack className="cards-frame">
+            {list.map((ele, index) => {
+              return (
+                <CssVarsProvider key={index}>
+                  <Card className="card">
+                    <CardCover>
+                      <img src={ele.imagePath} alt="" />
+                    </CardCover>
+                    <CardCover className="card-cover" />
+                    <CardContent sx={{ justifyContent: "flex-end" }}>
+                      <Stack
+                        flexDirection={"row"}
+                        justifyContent={"space-between"}
+                      >
+                        <Typography
+                          level="h2"
+                          fontSize="lg"
+                          textColor="#fff"
+                          mb={1}
+                        >
+                          {ele.productName}
+                        </Typography>
+                        <Typography
+                          sx={{
+                            fontWeight: "md",
+                            color: "neutral.300",
+                            alignItems: "center",
+                            display: "flex",
+                          }}
+                        >
+                          20
+                          <VisibilityIcon
+                            sx={{ fontSize: 25, marginLeft: "5px" }}
+                          />
+                        </Typography>
+                      </Stack>
+                    </CardContent>
+                    <CardOverflow
+                      sx={{
+                        display: "flex",
+                        gap: 1.5,
+                        py: 1.5,
+                        px: "var(--Card-padding)",
+                        borderTop: "1px solid",
+                        height: "60px",
+                      }}
+                    >
+                      <Typography
+                        startDecorator={<DescriptionOutlinedIcon />}
+                        textColor="neutral.300"
+                      >
+                        This is delicious meal
+                      </Typography>
+                    </CardOverflow>
+                  </Card>
+                </CssVarsProvider>
+              );
+            })}
+          </Stack>
+        </Stack>
+      </Container>
     </div>
   );
 }

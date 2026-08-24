@@ -70,7 +70,7 @@ export default function Sale() {
 
         <Box className="sale-cta">
           <Button variant="outlined" className="sale-btn">
-            View All Sale Products
+            View All Sale Items
           </Button>
         </Box>
       </Container>
