@@ -17,28 +17,32 @@ export default function PopularMenu() {
     <div className="popular-dishes-frame">
       <Container>
         <Box className="popular-header">
-          <Typography className="category-title">Popular Dishes</Typography>
+          <Typography className="category-title">Trending Coffee Menu</Typography>
         </Box>
 
-        <Grid container spacing={3}>
-          {list.map((item, i) => (
-            <Grid item xs={6} sm={4} md={3} key={i}>
-              <Box className="popular-card">
-                <Box className="popular-blob-wrap">
-                  <Box className="popular-blob" />
-                  <Box
-                    component="img"
-                    src={item.imagePath}
-                    alt={item.productName}
-                    className="popular-img"
-                  />
+        {list.length > 0 ? (
+          <Grid container spacing={3}>
+            {list.map((item, i) => (
+              <Grid item xs={6} sm={4} md={3} key={i}>
+                <Box className="popular-card">
+                  <Box className="popular-blob-wrap">
+                    <Box className="popular-blob" />
+                    <Box
+                      component="img"
+                      src={item.imagePath}
+                      alt={item.productName}
+                      className="popular-img"
+                    />
+                  </Box>
+                  <Typography className="popular-name">{item.productName}</Typography>
+                  <Typography className="popular-price">{item.price}</Typography>
                 </Box>
-                <Typography className="popular-name">{item.productName}</Typography>
-                <Typography className="popular-price">{item.price}</Typography>
-              </Box>
-            </Grid>
-          ))}
-        </Grid>
+              </Grid>
+            ))}
+          </Grid>
+        ) : (
+          <Box className="no-data">Popular menu is not available!</Box>
+        )}
       </Container>
     </div>
   );
