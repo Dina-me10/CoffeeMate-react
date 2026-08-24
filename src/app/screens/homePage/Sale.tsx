@@ -40,7 +40,6 @@ export default function Sale() {
             <Grid item xs={12} sm={6} md={4} key={i}>
               <Box className="sale-card">
                 <Chip label={item.discount} className="sale-chip" />
-
                 <Box className="sale-img-wrap">
                   <Box
                     component="img"
@@ -49,7 +48,6 @@ export default function Sale() {
                     className="sale-img"
                   />
                 </Box>
-
                 <Box className="sale-info">
                   <Typography variant="h6" className="sale-name">
                     {item.name}

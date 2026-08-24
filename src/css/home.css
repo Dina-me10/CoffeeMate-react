@@ -1,108 +1,54 @@
 .homepage {
   width: 100%;
   height: auto;
+  background: #f3ede3;
 }
 
-/* Sale section */
-.sale .sale-header {
-  text-align: center;
-  padding-top: 60px;
-  margin-bottom: 40px;
+/* ============ KEYFRAMES ============ */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.sale .sale-title {
-  font-family: "Fraunces", serif !important;
-  font-weight: 600 !important;
+@keyframes slideInRibbon {
+  from {
+    transform: translateX(-40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
 }
 
-.sale .sale-card {
-  position: relative;
-  border-radius: 12px;
-  overflow: hidden;
-  background-color: var(--cm-cream);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-  transition: transform 0.3s ease;
-  cursor: pointer;
+@keyframes pulseGold {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(212, 175, 55, 0);
+  }
 }
 
-.sale .sale-card:hover {
-  transform: translateY(-6px);
+@keyframes dropIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
-.sale .sale-chip {
-  position: absolute !important;
-  top: 12px;
-  left: 12px;
-  z-index: 2;
-  background-color: var(--cm-gold) !important;
-  color: #fff !important;
-  font-weight: 600 !important;
-}
-
-.sale .sale-img-wrap {
-  overflow: hidden;
-  border-radius: 0;
-}
-
-.sale .sale-img {
-  display: block;
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-  border-radius: 0 !important;
-  transition: border-radius 0.4s ease, transform 0.4s ease;
-}
-
-.sale .sale-card:hover .sale-img {
-  border-radius: 50% 50% 0 0 !important;
-  transform: scale(1.05);
-}
-
-.sale .sale-info {
-  padding: 20px;
-  text-align: center;
-}
-
-.sale .sale-name {
-  font-family: "Fraunces", serif !important;
-}
-
-.sale .sale-prices {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 8px;
-}
-
-.sale .sale-old-price {
-  text-decoration: line-through;
-  color: #999;
-}
-
-.sale .sale-new-price {
-  color: var(--cm-gold);
-  font-weight: 600;
-}
-
-.sale .sale-cta {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 40px;
-  padding-bottom: 60px;
-}
-
-.sale .sale-btn {
-  border-color: var(--cm-gold) !important;
-  color: var(--cm-gold) !important;
-  background-color: transparent !important;
-  padding: 8px 32px !important;
-}
-
-.sale .sale-btn:hover {
-  background-color: var(--cm-gold) !important;
-  color: #fff !important;
-}
-/** STATISTICS **/
+/* ============ STATISTICS (confirmed, unchanged) ============ */
 
 .homepage .static-frame {
   position: relative;
@@ -141,6 +87,7 @@
   );
   pointer-events: none;
 }
+
 .homepage .static-frame .info {
   height: 100%;
   display: flex;
@@ -160,87 +107,428 @@
 
 .homepage .static-frame .info .static-box .static-num {
   text-align: center;
-  font-family: Poppins;
+  font-family: "Fraunces", serif;
   font-size: 54px;
-  font-style: normal;
   font-weight: 600;
-  line-height: normal;
   color: #d7b686;
 }
 
 .homepage .static-frame .info .static-box .static-text {
   text-align: center;
-  font-family: Poppins;
+  font-family: "Inter", sans-serif;
   font-size: 16px;
-  font-weight: 400;
   color: #ffffff;
   opacity: 0.7;
   margin-top: 8px;
 }
 
-/** POPULAR DISHES **/
+/* ============ SALE (original, restored) ============ */
+
+.sale .sale-header {
+  text-align: center;
+  padding-top: 60px;
+  margin-bottom: 40px;
+}
+
+.sale .sale-title {
+  font-family: "Fraunces", serif !important;
+  font-weight: 600 !important;
+}
+
+.sale .sale-card {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #ffffff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.sale .sale-card:hover {
+  transform: translateY(-6px);
+}
+
+.sale .sale-chip {
+  position: absolute !important;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  background-color: #2f3e36 !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+}
+
+.sale .sale-img-wrap {
+  overflow: hidden;
+}
+
+.sale .sale-img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 0 !important;
+  transition: border-radius 0.4s ease, transform 0.4s ease;
+}
+
+.sale .sale-card:hover .sale-img {
+  border-radius: 50% 50% 0 0 !important;
+  transform: scale(1.05);
+}
+
+.sale .sale-info {
+  padding: 20px;
+  text-align: center;
+}
+
+.sale .sale-name {
+  font-family: "Fraunces", serif !important;
+}
+
+.sale .sale-prices {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.sale .sale-old-price {
+  text-decoration: line-through;
+  color: #999;
+}
+
+.sale .sale-new-price {
+  color: #2f3e36;
+  font-weight: 600;
+}
+
+.sale .sale-cta {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 40px;
+  padding-bottom: 60px;
+}
+
+.sale .sale-btn {
+  border-color: #2f3e36 !important;
+  color: #2f3e36 !important;
+  background-color: transparent !important;
+  padding: 8px 32px !important;
+}
+
+.sale .sale-btn:hover {
+  background-color: #2f3e36 !important;
+  color: #fff !important;
+}
+
+/* ============ POPULAR DISHES (blob/cartoon cards, filled) ============ */
 
 .homepage .popular-dishes-frame {
   width: 100%;
-  height: auto;
-  display: flex;
-  background: #ffffff;
+  padding: 80px 0;
+  background: #ece3d4;
 }
 
-.homepage .popular-dishes-frame .popular-section {
-  width: 100%;
-  margin-top: 60px;
-  margin-bottom: 60px;
+.homepage .popular-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.homepage .popular-dishes-frame .category-title {
+  font-family: "Fraunces", serif;
+  font-size: 38px;
+  font-weight: 700;
+  color: #2b2320;
+}
+
+.homepage .popular-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-}
-
-.homepage .popular-dishes-frame .popular-section .category-title {
-  font-family: "Fraunces", serif;
-  font-size: 32px;
-  font-weight: 700;
-  color: #2b2b2b;
-}
-
-.homepage .popular-dishes-frame .popular-section .cards-frame {
-  width: 100%;
-  margin-top: 45px;
-  display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.homepage .popular-dishes-frame .popular-section .cards-frame .card {
-  min-height: 300px;
-  width: 100%;
-  border-radius: 20px !important;
-  overflow: hidden;
+  text-align: center;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
-.homepage .popular-dishes-frame .popular-section .cards-frame .card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.2);
+.homepage .popular-blob-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  overflow: hidden;
+  border-radius: 42% 58% 65% 35% / 45% 40% 60% 55%;
+  transition: border-radius 0.6s ease, background 0.4s ease;
+  background: #ffffff;
 }
 
-.homepage .popular-dishes-frame .popular-section .cards-frame .card-cover {
-  background: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.75) 0%,
-    rgba(0, 0, 0, 0.15) 55%,
-    rgba(0, 0, 0, 0) 100%
-  ) !important;
+.homepage .popular-card:nth-of-type(2n) .popular-blob-wrap {
+  background: #dcd3c1;
+  border-radius: 58% 42% 35% 65% / 55% 65% 35% 45%;
 }
 
-.homepage .popular-dishes-frame .popular-section .cards-frame .card-footer {
-  display: flex !important;
-  flex-direction: row !important;
-  align-items: center !important;
-  padding: 10px 16px !important;
-  background: rgba(0, 0, 0, 0.85) !important;
+.homepage .popular-card:hover .popular-blob-wrap {
+  border-radius: 60% 40% 35% 65% / 55% 65% 35% 45%;
+}
+
+.homepage .popular-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.homepage .popular-card:hover .popular-img {
+  transform: scale(1.1) rotate(-2deg);
+}
+
+.homepage .popular-name {
+  font-family: "Fraunces", serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #2b2320;
+}
+
+.homepage .popular-price {
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  color: #2f3e36;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+
+/* ============ ADVERTISEMENT (tall/vertical format) ============ */
+
+.homepage .ads-frame {
+  width: 100%;
+  padding: 60px 24px;
+  background: #ece3d4;
+  display: flex;
+  justify-content: center;
+}
+
+.homepage .ads-frame-inner {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  height: 800px;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 3px solid #d7b686;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+.homepage .ads-frame-inner .ads-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.02);
+}
+
+.homepage .ads-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(0,0,0,0.15), rgba(0,0,0,0.55));
+  padding: 24px;
+}
+
+.homepage .ads-eyebrow {
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #d7b686;
+  margin-bottom: 12px;
+  animation: fadeUp 0.6s ease both;
+}
+
+.homepage .ads-title {
+  font-family: "Fraunces", serif;
+  font-size: 52px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 12px;
+  animation: fadeUp 0.7s ease both;
+  animation-delay: 0.1s;
+}
+
+.homepage .ads-subtitle {
+  font-family: "Inter", sans-serif;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.85);
+  animation: fadeUp 0.7s ease both;
+  animation-delay: 0.2s;
+}
+
+/* ============ BARISTAS ============ */
+
+.homepage .baristas-frame {
+  width: 100%;
+  padding: 80px 0;
+  background: #f3ede3;
+}
+
+.homepage .baristas-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.homepage .baristas-eyebrow {
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #2f3e36;
+  margin-bottom: 8px;
+}
+
+.homepage .baristas-frame .category-title {
+  font-family: "Fraunces", serif;
+  font-size: 38px;
+  font-weight: 700;
+  color: #2b2320;
+}
+
+.homepage .baristas-grid {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+
+.homepage .barista-card {
+  flex: 1 1 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  animation: fadeUp 0.6s ease both;
+}
+
+.homepage .barista-photo-wrap {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  padding: 5px;
+  border: 2px dashed #d7b686;
+  margin-bottom: 18px;
+  transition: transform 0.4s ease;
+}
+
+.homepage .barista-card:hover .barista-photo-wrap {
+  transform: rotate(8deg) scale(1.05);
+  animation: pulseGold 1.4s ease infinite;
+}
+
+.homepage .barista-photo {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.homepage .barista-name {
+  font-family: "Fraunces", serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #2b2320;
+}
+
+.homepage .barista-role {
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  color: #8a8178;
+  margin-top: 2px;
+}
+
+/* ============ LOCATION (with parallax card) ============ */
+
+.homepage .location-frame {
+  width: 100%;
+  position: relative;
+}
+
+.homepage .location-map-wrap {
+  position: relative;
+  width: 100%;
+  height: 520px;
+}
+
+.homepage .location-map {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: grayscale(0.3) contrast(1.05);
+}
+
+.homepage .location-container {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.homepage .location-card {
+  pointer-events: auto;
+  max-width: 380px;
+  padding: 36px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(14px);
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(215, 182, 134, 0.4);
+  animation: dropIn 0.6s ease both;
+  transition: transform 0.15s ease-out;
+  will-change: transform;
+}
+
+.homepage .location-eyebrow {
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #2f3e36;
+  margin-bottom: 8px;
+}
+
+.homepage .location-title {
+  font-family: "Fraunces", serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: #2b2320;
+  margin-bottom: 20px;
+}
+
+.homepage .location-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.homepage .location-icon {
+  color: #2f3e36 !important;
+  font-size: 20px !important;
+}
+
+.homepage .location-text {
+  font-family: "Inter", sans-serif;
+  font-size: 15px;
+  color: #4a453f;
 }

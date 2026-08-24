@@ -1,11 +1,9 @@
 import React from "react";
-import { Container } from "@mui/material";
+import Sale from "./Sale";
+import PopularMenu from "./PopularMenu";
 import Advertisement from "./Advertisement";
 import Baristas from "./Baristas";
 import Location from "./Location";
-import NewMenu from "./NewMenu";
-import PopularMenu from "./PopularMenu";
-import Sale from "./Sale";
 import Statistics from "./Statistics";
 import "../../../css/home.css";
 
@@ -14,7 +12,6 @@ export default function HomePage() {
     <div className={"homepage"}>
       <Sale />
       <PopularMenu />
-      <NewMenu />
       <Advertisement />
       <Baristas />
       <Location />

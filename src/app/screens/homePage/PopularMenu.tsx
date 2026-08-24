@@ -1,89 +1,44 @@
 import React from "react";
-import { Box, Container, Stack } from "@mui/material";
-import Card from "@mui/joy/Card";
-import CardCover from "@mui/joy/CardCover";
-import CardContent from "@mui/joy/CardContent";
-import Typography from "@mui/joy/Typography";
-import { CssVarsProvider } from "@mui/joy/styles";
-import CardOverflow from "@mui/joy/CardOverflow";
-import VisibilityIcon from "@mui/icons-material/Visibility";
-import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
+import { Box, Container, Grid, Typography } from "@mui/material";
 
 const list = [
-  { productName: "Caramel Latte", imagePath: "/img/sale1.jpg" },
-  { productName: "Cappuccino", imagePath: "/img/martin.webp" },
-  { productName: "Croissant", imagePath: "/img/sale2.jpg" },
-  { productName: "Iced Americano", imagePath: "/img/sale3.jpg" },
-  { productName: "Cold Brew", imagePath: "/img/rose.webp" },
+  { productName: "Caramel Latte", price: "$3.90", imagePath: "/img/sale1.jpg" },
+  { productName: "Cappuccino", price: "$3.50", imagePath: "/img/martin.webp" },
+  { productName: "Croissant", price: "$2.90", imagePath: "/img/sale2.jpg" },
+  { productName: "Iced Americano", price: "$3.50", imagePath: "/img/sale3.jpg" },
+  { productName: "Flat White", price: "$4.00", imagePath: "/img/rose.webp" },
+  { productName: "Mocha", price: "$4.20", imagePath: "/img/justin.webp" },
+  { productName: "Cold Brew", price: "$3.80", imagePath: "/img/sale1.jpg" },
+  { productName: "Vanilla Latte", price: "$4.10", imagePath: "/img/sale2.jpg" },
 ];
 
 export default function PopularMenu() {
   return (
     <div className="popular-dishes-frame">
       <Container>
-        <Stack className="popular-section">
-          <Box className="category-title">Trending Menu</Box>
+        <Box className="popular-header">
+          <Typography className="category-title">Popular Dishes</Typography>
+        </Box>
 
-          <Stack className="cards-frame">
-            {list.map((ele, index) => {
-              return (
-                <CssVarsProvider key={index}>
-                  <Card className="card">
-                    <CardCover>
-                      <img src={ele.imagePath} alt="" />
-                    </CardCover>
-                    <CardCover className="card-cover" />
-                    <CardContent sx={{ justifyContent: "flex-end" }}>
-                      <Stack
-                        flexDirection={"row"}
-                        justifyContent={"space-between"}
-                      >
-                        <Typography
-                          level="h2"
-                          fontSize="lg"
-                          textColor="#fff"
-                          mb={1}
-                        >
-                          {ele.productName}
-                        </Typography>
-                        <Typography
-                          sx={{
-                            fontWeight: "md",
-                            color: "neutral.300",
-                            alignItems: "center",
-                            display: "flex",
-                          }}
-                        >
-                          20
-                          <VisibilityIcon
-                            sx={{ fontSize: 25, marginLeft: "5px" }}
-                          />
-                        </Typography>
-                      </Stack>
-                    </CardContent>
-                    <CardOverflow
-                      sx={{
-                        display: "flex",
-                        gap: 1.5,
-                        py: 1.5,
-                        px: "var(--Card-padding)",
-                        borderTop: "1px solid",
-                        height: "60px",
-                      }}
-                    >
-                      <Typography
-                        startDecorator={<DescriptionOutlinedIcon />}
-                        textColor="neutral.300"
-                      >
-                        This is delicious meal
-                      </Typography>
-                    </CardOverflow>
-                  </Card>
-                </CssVarsProvider>
-              );
-            })}
-          </Stack>
-        </Stack>
+        <Grid container spacing={3}>
+          {list.map((item, i) => (
+            <Grid item xs={6} sm={4} md={3} key={i}>
+              <Box className="popular-card">
+                <Box className="popular-blob-wrap">
+                  <Box className="popular-blob" />
+                  <Box
+                    component="img"
+                    src={item.imagePath}
+                    alt={item.productName}
+                    className="popular-img"
+                  />
+                </Box>
+                <Typography className="popular-name">{item.productName}</Typography>
+                <Typography className="popular-price">{item.price}</Typography>
+              </Box>
+            </Grid>
+          ))}
+        </Grid>
       </Container>
     </div>
   );
