@@ -6,80 +6,59 @@ export function HomeNavbar() {
 
   return (
     <div className="home-navbar">
-      <Container sx={{ pt: "40px", pb: "60px", minHeight: "642px" }}>
-        <Stack
-          sx={{ height: "50px" }}
-          direction={"row"}
-          justifyContent={"space-between"}
-          alignItems={"center"}
-        >
+      <Container className="navbar-container">
+        <Stack className="menu">
           <Box>
-            <NavLink to="/" style={{ display: "flex", alignItems: "center" }}>
-              <img
-                src={"/icons/logo.svg"}
-                style={{ width: "190px", height: "auto" }}
-                alt="CoffeeMate"
-              />
+            <NavLink to="/">
+              <img className="brand-logo" src="/icons/logo.svg" />
             </NavLink>
           </Box>
-          <Stack
-            direction={"row"}
-            justifyContent={"space-between"}
-            minWidth={"700px"}
-            alignItems={"center"}
-          >
+          <Stack className="links">
             <Box className="hover-line">
-              <NavLink to="/">Home</NavLink>
+              <NavLink to="/" activeClassName="underline">
+                Home
+              </NavLink>
             </Box>
             <Box className="hover-line">
-              <NavLink to="/products">Products</NavLink>
+              <NavLink to="/products" activeClassName="underline">
+                Products
+              </NavLink>
             </Box>
-
-            {authMember && (
+            {authMember ? (
               <Box className="hover-line">
-                <NavLink to="/orders">Orders</NavLink>
+                <NavLink to="/orders" activeClassName="underline">
+                  Orders
+                </NavLink>
               </Box>
-            )}
-            {authMember && (
+            ) : null}
+            {authMember ? (
               <Box className="hover-line">
-                <NavLink to="/member-page">My Page</NavLink>
+                <NavLink to="/member-page" activeClassName="underline">
+                  My Page
+                </NavLink>
               </Box>
-            )}
-
+            ) : null}
             <Box className="hover-line">
-              <NavLink to="/help">Help</NavLink>
+              <NavLink to="/help" activeClassName="underline">
+                Help
+              </NavLink>
             </Box>
-
-            {authMember && (
+            {/* BASKET */}
+            {authMember ? (
               <Box>
-                <img
-                  src={"/icons/shopping-cart.svg"}
-                  style={{ width: "24px" }}
-                  alt="cart"
-                />
+                <img src="/icons/shopping-cart.svg" style={{ width: "24px" }} />
               </Box>
-            )}
-
+            ) : null}
             {!authMember ? (
               <Box>
-                <Button sx={{ color: "#ebbd74", fontWeight: 600 }}>
-                  Login
-                </Button>
+                <Button className="login-button">Login</Button>
               </Box>
             ) : (
-              <img
-                src={"/icons/default-user.svg"}
-                style={{
-                  width: "36px",
-                  height: "36px",
-                  borderRadius: "50%",
-                }}
-                alt="profile"
-              />
+              <img className="user-avatar" src="/icons/default-user.svg" />
             )}
           </Stack>
         </Stack>
-        <Stack sx={{ color: "#F5E9D6", mt: "40px" }}>DETAIL</Stack>
+        <Stack className="detail">DETAIL</Stack>
       </Container>
     </div>
   );

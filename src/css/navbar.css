@@ -1,6 +1,7 @@
 .home-navbar {
   width: 100%;
   min-height: 500px;
+  display: flex;
   background-image: linear-gradient(
       rgba(46, 27, 18, 0.55),
       rgba(46, 27, 18, 0.55)
@@ -9,6 +10,32 @@
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+}
+
+.home-navbar .navbar-container {
+  margin-top: 55px;
+  height: 642px;
+}
+
+.home-navbar .navbar-container .menu {
+  height: 50px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.home-navbar .navbar-container .menu .brand-logo {
+  width: 190px;
+  height: auto;
+}
+
+.home-navbar .navbar-container .menu .links {
+  min-width: 700px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .home-navbar a {
@@ -41,4 +68,20 @@
 
 .home-navbar div.hover-line:after {
   transform-origin: 0% 50%;
+}
+
+.home-navbar .login-button {
+  color: #f5e9d6;
+  font-weight: 600;
+}
+
+.home-navbar .user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.home-navbar .detail {
+  color: #f5e9d6;
+  margin-top: 40px;
 }
