@@ -1,7 +1,8 @@
 import { Box, Button, Container, Stack } from "@mui/material";
 import { NavLink } from "react-router-dom";
+import Basket from "./Basket";
 
-export function HomeNavbar() {
+export default function HomeNavbar() {
   const authMember = null;
 
   return (
@@ -11,7 +12,7 @@ export function HomeNavbar() {
         <Container className="top-nav-container">
           <Stack className="links">
             <Box className="hover-line">
-              <NavLink to="/" activeClassName="active-link">
+              <NavLink to="/" exact activeClassName="active-link">
                 Home
               </NavLink>
             </Box>
@@ -39,12 +40,22 @@ export function HomeNavbar() {
                 Help
               </NavLink>
             </Box>
+
+            {/* BASKET */}
+            <Basket />
+
             {!authMember ? (
               <Box>
-                <Button className="login-button">Login</Button>
+                <Button variant="contained" className="login-button">
+                  Login
+                </Button>
               </Box>
             ) : (
-              <img className="user-avatar" src="/icons/default-user.svg" />
+              <img
+                className="user-avatar"
+                src="/icons/default-user.svg"
+                aria-haspopup={"true"}
+              />
             )}
           </Stack>
         </Container>
