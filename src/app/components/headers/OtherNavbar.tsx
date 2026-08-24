@@ -1,3 +1,60 @@
+import { Box, Button, Container, Stack } from "@mui/material";
+import { NavLink } from "react-router-dom";
+
 export function OtherNavbar() {
-  return <div>Other Navbar</div>;
+  const authMember = null;
+
+  return (
+    <div className="other-navbar">
+      <div className="hero-image-small">
+        <Container className="top-nav-container">
+          <Box>
+            <NavLink to="/">
+              <img className="brand-logo" src="/icons/logo.svg" />
+            </NavLink>
+          </Box>
+          <Stack className="links">
+            <Box className="hover-line">
+              <NavLink to="/" exact activeClassName="active-link">
+                Home
+              </NavLink>
+            </Box>
+            <Box className="hover-line">
+              <NavLink to="/products" activeClassName="active-link">
+                Products
+              </NavLink>
+            </Box>
+            {authMember ? (
+              <Box className="hover-line">
+                <NavLink to="/orders" activeClassName="active-link">
+                  Orders
+                </NavLink>
+              </Box>
+            ) : null}
+            {authMember ? (
+              <Box className="hover-line">
+                <NavLink to="/member-page" activeClassName="active-link">
+                  My Page
+                </NavLink>
+              </Box>
+            ) : null}
+            <Box className="hover-line">
+              <NavLink to="/help" activeClassName="active-link">
+                Help
+              </NavLink>
+            </Box>
+            {!authMember ? (
+              <Box>
+                <Button variant="contained" className="login-button">
+                  Login
+                </Button>
+              </Box>
+            ) : (
+              <img className="user-avatar" src="/icons/default-user.svg" />
+            )}
+          </Stack>
+        </Container>
+      </div>
+    </div>
+  );
 }
