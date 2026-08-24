@@ -17,21 +17,25 @@ export default function Baristas() {
           <Typography className="category-title">Meet Our Baristas</Typography>
         </Box>
 
-        <Box className="baristas-grid">
-          {baristas.map((b, i) => (
-            <Box
-              className="barista-card"
-              key={i}
-              style={{ animationDelay: `${i * 0.12}s` }}
-            >
-              <Box className="barista-photo-wrap">
-                <Box component="img" src={b.img} alt={b.name} className="barista-photo" />
+        {baristas.length > 0 ? (
+          <Box className="baristas-grid">
+            {baristas.map((b, i) => (
+              <Box
+                className="barista-card"
+                key={i}
+                style={{ animationDelay: `${i * 0.12}s` }}
+              >
+                <Box className="barista-photo-wrap">
+                  <Box component="img" src={b.img} alt={b.name} className="barista-photo" />
+                </Box>
+                <Typography className="barista-name">{b.name}</Typography>
+                <Typography className="barista-role">{b.role}</Typography>
               </Box>
-              <Typography className="barista-name">{b.name}</Typography>
-              <Typography className="barista-role">{b.role}</Typography>
-            </Box>
-          ))}
-        </Box>
+            ))}
+          </Box>
+        ) : (
+          <Box className="no-data">No Baristas Available!</Box>
+        )}
       </Container>
     </div>
   );
