@@ -3,8 +3,10 @@ import "../css/app.css";
 import { Box, Button, Container, Stack, Typography } from "@mui/material";
 import { RippleBadge } from "./MaterialTheme/styled";
 import { Link, Route, Switch } from "react-router-dom";
-import { About } from "./screens/About";
-import { Users } from "./screens/Users";
+import { Home } from "./screens/homePage";
+import { ProductsPage } from "./screens/productsPage";
+import { OrdersPage } from "./screens/ordersPage";
+import { UserPage } from "./screens/userPage";
 
 const RouterLink = Link as unknown as React.ComponentType<any>;
 const RouterSwitch = Switch as unknown as React.ComponentType<any>;
@@ -15,26 +17,33 @@ function App() {
     <div>
       <nav>
         <ul>
-          <li>
-            <RouterLink to="/">Home</RouterLink>
+           <li>
+            <RouterLink to="/">HomePage</RouterLink>
           </li>
           <li>
-            <RouterLink to="/about">About</RouterLink>
+            <RouterLink to="/products">ProductsPage</RouterLink>
           </li>
           <li>
-            <RouterLink to="/users">Users</RouterLink>
+            <RouterLink to="/orders">OrdersPage</RouterLink>
           </li>
+          <li>
+            <RouterLink to="/member-page">UserPage</RouterLink>
+          </li>
+         
         </ul>
       </nav>
 
       {/* A <Switch> looks through its children <Route>s and
           renders the first one that matches the current URL. */}
       <RouterSwitch>
-        <RouterRoute path="/about">
-          <About />
+        <RouterRoute path="/products">
+          <ProductsPage />
         </RouterRoute>
-        <RouterRoute path="/users">
-          <Users />
+        <RouterRoute path="/orders">
+          <OrdersPage />
+        </RouterRoute>
+        <RouterRoute path="/member-page">
+          <UserPage />
         </RouterRoute>
         <RouterRoute path="/">
           <Home />
@@ -44,9 +53,6 @@ function App() {
   );
 }
 
-function Home() {
-  return <Container>Home</Container>;
-}
 
 
 export default App;
