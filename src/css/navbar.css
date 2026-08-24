@@ -1,0 +1,44 @@
+.home-navbar {
+  width: 100%;
+  min-height: 500px;
+  background-image: linear-gradient(
+      rgba(46, 27, 18, 0.55),
+      rgba(46, 27, 18, 0.55)
+    ),
+    url("../../public/img/banner.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.home-navbar a {
+  text-decoration: none;
+}
+
+.home-navbar .hover-line a {
+  color: #f5e9d6;
+  position: relative;
+  z-index: 100;
+}
+
+.home-navbar .underline {
+  display: block;
+  content: "";
+  border-bottom: solid 2px #c89b4a;
+}
+
+.home-navbar .hover-line:after {
+  display: block;
+  content: "";
+  border-bottom: solid 2px #c89b4a;
+  transform: scaleX(0);
+  transition: transform 250ms ease-in-out;
+}
+
+.home-navbar .hover-line:hover:after {
+  transform: scaleX(1);
+}
+
+.home-navbar div.hover-line:after {
+  transform-origin: 0% 50%;
+}
