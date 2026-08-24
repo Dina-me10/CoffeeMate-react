@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 820">
+  <defs>
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="6" dy="10" stdDeviation="10" flood-color="#2E1B12" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Icon: coffee cup + steam -->
+  <g transform="translate(700,150)">
+    <path d="M-15 -85c0-14 12-14 12-28s-12-14-12-28" fill="none" stroke="#D9B382" stroke-width="9" stroke-linecap="round"/>
+    <path d="M15 -85c0-14 12-14 12-28s-12-14-12-28" fill="none" stroke="#D9B382" stroke-width="9" stroke-linecap="round"/>
+    <path d="M-58 -55h100a10 10 0 0 1 10 10v22c0 33-27 60-60 60h-1c-33 0-60-27-60-60v-22a10 10 0 0 1 10-10z" fill="#D9B382"/>
+    <path d="M52 -50h14a24 24 0 0 1 0 48h-14v-14h14a10 10 0 0 0 0-20h-14z" fill="#D9B382"/>
+    <rect x="-70" y="42" width="122" height="10" rx="5" fill="#D9B382"/>
+  </g>
+
+  <!-- Script tagline -->
+  <text x="700" y="330" font-family="'Brush Script MT', 'Segoe Script', cursive" font-size="72"
+        fill="#FFFFFF" fill-opacity="0.55" text-anchor="middle">Love Coffee</text>
+
+  <!-- Bold wordmark, forced to fit safely within the viewBox -->
+  <text x="700" y="560" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-weight="700"
+        font-size="180" fill="#D9B382" text-anchor="middle" filter="url(#softShadow)"
+        textLength="1200" lengthAdjust="spacingAndGlyphs">
+    COFFEEMATE
+  </text>
+
+  <line x1="330" y1="480" x2="330" y2="600" stroke="#D9B382" stroke-width="2" opacity="0.5"/>
+  <line x1="1070" y1="480" x2="1070" y2="600" stroke="#D9B382" stroke-width="2" opacity="0.5"/>
+</svg>

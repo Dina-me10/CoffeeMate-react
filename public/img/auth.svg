@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#FFF6E9"/>
+<rect x="140" y="110" width="120" height="90" rx="10" fill="#F3E4C8" stroke="#C89B4A" stroke-width="3"/>
+<circle cx="200" cy="145" r="18" fill="#4B2E1F"/>
+<path d="M170 195c0-18 14-28 30-28s30 10 30 28" fill="#4B2E1F"/>
+<rect x="185" y="90" width="30" height="30" rx="6" fill="none" stroke="#C89B4A" stroke-width="4"/>
+<text x="200" y="235" font-family="Fraunces, serif" font-size="20" fill="#4B2E1F" text-anchor="middle">Welcome Back</text></svg>
