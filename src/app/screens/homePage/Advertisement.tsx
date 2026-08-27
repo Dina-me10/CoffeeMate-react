@@ -13,13 +13,13 @@ const ads = [
 	},
 	{
 		video: "/video/ads3.mp4",
-		eyebrow: "Members Only",
-		title: "Your Table Awaits",
-		subtitle: "Join CoffeeMate and skip the line",
+		eyebrow: "LIMITED TIME",
+		title: "Prices just dropped",
+		subtitle: "Your favorite espresso, now lighter on your wallet — for a limited time only.",
 	},
   	{
 		video: "/video/ads.mp4",
-		eyebrow: "Limited Time",
+		eyebrow: "feel warm space",
 		title: "Taste the Craft",
 		subtitle: "Every cup, roasted and brewed with care",
 	},

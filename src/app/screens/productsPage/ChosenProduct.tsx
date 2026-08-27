@@ -14,7 +14,7 @@ import { useGlobals } from "../../hooks/useGlobals";
 import { sweetTopSmallSuccessAlert } from "../../../lib/sweetAlert";
 
 type Temp = "HOT" | "ICE";
-const sizeMultiplier: Record<string, number> = { SMALL: 0.85, NORMAL: 1, LARGE: 1.2, SET: 1.35 };
+const sizeMultiplier: Record<string, number> = { SMALL: 0.85, NORMAL: 1, LARGE: 1.2 };
 
 export default function ChosenProduct() {
   const { productId } = useParams<{ productId: string }>();

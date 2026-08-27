@@ -3,32 +3,32 @@ import { Backdrop, Box, Container, Fade, Modal, Typography } from "@mui/material
 
 const baristas = [
   {
-    name: "Aziz Karimov",
+    name: "MIN-JUN",
     role: "Head Barista",
-    img: "/img/martin.webp",
+    img: "/img/aminjun.png",
     specialty: "Latte art",
-    bio: "Aziz has been pulling shots for six years and trains every new barista who joins the team.",
+    bio: "Min-jun has been pulling shots for eight years and trains every new hire who joins the counter.",
   },
   {
-    name: "Dilnoza Yusupova",
+    name: "SO_YEON",
     role: "Barista",
-    img: "/img/rose.webp",
+    img: "/img/asoyeon.png",
     specialty: "Pour-over",
-    bio: "Dilnoza runs the single-origin pour-over bar and knows the story behind every bean on the shelf.",
+    bio: "So-yeon runs the single-origin pour-over bar and can tell you the story behind every bag of beans on the shelf.",
   },
   {
-    name: "Sardor Rashidov",
+    name: "JAMES",
     role: "Barista",
-    img: "/img/justin.webp",
+    img: "/img/ajames.png",
     specialty: "Espresso tuning",
-    bio: "Sardor dials in the grinder every morning so your first cup and your last cup taste the same.",
+    bio: "James dials in the grinder every morning so your first cup and your last cup taste exactly the same.",
   },
   {
-    name: "Malika Tosheva",
-    role: "Barista",
-    img: "/img/rose.webp",
+    name: "DINA",
+    role: "Pastry Chef",
+    img: "/img/adina.png",
     specialty: "Pastry pairing",
-    bio: "Malika bakes the daily specials and always has a pairing suggestion for your order.",
+    bio: "DINA bakes the daily specials fresh each morning and always has the perfect pairing suggestion for your order.",
   },
 ];
 

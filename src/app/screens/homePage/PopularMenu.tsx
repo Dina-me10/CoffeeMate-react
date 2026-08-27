@@ -39,7 +39,7 @@ export default function PopularMenu(props: PopularMenuProps) {
     <div className="popular-dishes-frame">
       <Container>
         <Box className="popular-header">
-          <Typography className="category-title">Trending Coffee Menu</Typography>
+          <Typography className="category-title">Recommended Menu</Typography>
         </Box>
 
         {list.length > 0 ? (
