@@ -1,0 +1,146 @@
+.help-page {
+  background: #f3ede3;
+  min-height: 100vh;
+}
+
+.help-hero {
+  background: #fffdf9;
+  padding: 56px 0 44px;
+}
+
+.help-container {
+  padding: 50px 24px 90px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.help-tabs .MuiTab-root {
+  text-transform: none;
+  font-weight: 600;
+  font-family: "Inter", sans-serif;
+  color: #6b6255;
+}
+.help-tabs .Mui-selected {
+  color: #2b2320 !important;
+}
+.help-tabs .MuiTabs-indicator {
+  background-color: #c89b4a;
+}
+.help-menu {
+  border-bottom: 1px solid rgba(215, 182, 134, 0.4);
+  margin-bottom: 30px;
+}
+
+.rules-box {
+  background: #fffdf9;
+  border: 1px solid rgba(215, 182, 134, 0.35);
+  border-radius: 16px;
+  padding: 30px;
+}
+.rules-frame p {
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #6b6255;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed rgba(215, 182, 134, 0.4);
+  margin-bottom: 12px;
+}
+.rules-frame p:last-child {
+  border-bottom: none;
+}
+
+.accordion-menu {
+  gap: 12px;
+}
+.cm-accordion.MuiPaper-root {
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  border: 1px solid rgba(215, 182, 134, 0.35);
+  background: #fffdf9 !important;
+  color: #2b2320 !important;
+}
+.cm-accordion::before {
+  display: none;
+}
+.cm-accordion .MuiTypography-root {
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  color: #4a453f;
+}
+.cm-accordion .MuiSvgIcon-root {
+  color: #c89b4a;
+}
+
+.admin-letter-box {
+  flex-direction: row;
+  gap: 40px;
+  background: #fffdf9;
+  border: 1px solid rgba(215, 182, 134, 0.35);
+  border-radius: 16px;
+  padding: 40px;
+  flex-wrap: wrap;
+}
+.admin-letter-intro {
+  flex: 0 0 260px;
+}
+.admin-letter-intro span {
+  font-family: "Fraunces", serif;
+  font-size: 24px;
+  font-style: italic;
+  color: #2b2320;
+}
+.admin-letter-intro p {
+  margin-top: 10px;
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  color: #6b6255;
+  line-height: 1.6;
+}
+.admin-letter-frame {
+  flex: 1 1 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.admin-input-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.admin-input-box label {
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #c89b4a;
+  font-weight: 600;
+}
+.admin-input-box input,
+.admin-input-box textarea {
+  border: 1px solid rgba(215, 182, 134, 0.45);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  background: #f3ede3;
+  color: #2b2320;
+}
+.admin-input-box input::placeholder,
+.admin-input-box textarea::placeholder {
+  color: #8a8178;
+}
+.admin-input-box textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+.contact-submit.MuiButton-root {
+  background: #c89b4a !important;
+  color: #2b2320 !important;
+  border-radius: 999px !important;
+  padding: 10px 28px !important;
+  text-transform: none !important;
+  font-weight: 700 !important;
+}
+.contact-submit.MuiButton-root:hover {
+  background: #8a6a2f !important;
+}

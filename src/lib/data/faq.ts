@@ -1,26 +1,26 @@
 export const faq = [
 	{
-		question: 'How to make order?',
-		answer: 'You should choose products and make an order via basket!',
+		question: 'How do I place an order?',
+		answer: 'Choose your items from the menu, add them to your cup icon in the navbar, then check out from your basket.',
 	},
 	{
-		question: 'How long does delivery takes?',
-		answer: 'It depends on your location. The max delivery time is 1 hour!',
+		question: 'How long does delivery take?',
+		answer: 'It depends on your location — the maximum delivery time is about 1 hour.',
 	},
 	{
-		question: 'Is our details secure in this platform?',
-		answer: 'Of course, we take full responsibility for your provided user details!',
+		question: 'Is my information secure on this platform?',
+		answer: 'Yes, we take full responsibility for keeping your account details safe.',
 	},
 	{
 		question: 'I am blocked, what should I do?',
-		answer: 'There is a reason for your block, please contact to us!',
+		answer: 'There is usually a reason for a block — please reach out to us through the Contact tab.',
 	},
 	{
-		question: 'How can I cancel order?',
-		answer: 'You can cancel your order any time easily, just go to your orders page!',
+		question: 'How can I cancel an order?',
+		answer: 'Open Orders → Paused, and tap Cancel before it moves into preparation.',
 	},
 	{
-		question: 'Who developed this platform?',
-		answer: 'ITC Global developers developed this platform!',
+		question: 'Who built CoffeeMate?',
+		answer: 'CoffeeMate was built in-house to make ordering your daily cup effortless.',
 	},
 ];

@@ -2,6 +2,9 @@ import React from "react";
 import { Box, Container, Stack } from "@mui/material";
 import { Link } from "react-router-dom";
 import styled from "styled-components";
+import { useGlobals } from "../../hooks/useGlobals";
+
+const LinkAny = Link as unknown as React.ComponentType<any>;
 
 const Footers = styled.div`
   width: 100%;
@@ -11,7 +14,7 @@ const Footers = styled.div`
 `;
 
 export default function Footer() {
-  const authMember = null;
+  const { authMember } = useGlobals();
 
   return (
     <Footers>
@@ -23,10 +26,10 @@ export default function Footer() {
               Freshly roasted coffee and a warm place to slow down.
             </Box>
             <Box className="sns-context">
-              <img src={"/icons/facebook.svg"} />
-              <img src={"/icons/twitter.svg"} />
-              <img src={"/icons/instagram.svg"} />
-              <img src={"/icons/youtube.svg"} />
+              <img src={"/icons/facebook.svg"} alt="Facebook" />
+              <img src={"/icons/twitter.svg"} alt="Twitter" />
+              <img src={"/icons/instagram.svg"} alt="Instagram" />
+              <img src={"/icons/youtube.svg"} alt="YouTube" />
             </Box>
           </Stack>
           <Stack sx={{ ml: "288px" }} flexDirection={"row"}>
@@ -34,10 +37,10 @@ export default function Footer() {
               <Box>
                 <Box className={"foot-category-title"}>Sections</Box>
                 <Box className={"foot-category-link"}>
-                  <Link to="/">Home</Link>
-                  <Link to="/products">Products</Link>
-                  {authMember && <Link to="/orders">Orders</Link>}
-                  <Link to="/help">Help</Link>
+                  <LinkAny to="/">Home</LinkAny>
+                  <LinkAny to="/products">Products</LinkAny>
+                  {authMember && <LinkAny to="/orders">Orders</LinkAny>}
+                  <LinkAny to="/help">Help</LinkAny>
                 </Box>
               </Box>
             </Stack>

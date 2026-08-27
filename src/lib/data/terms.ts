@@ -1,6 +1,8 @@
 export const terms = [
-	'Making orders from the site is complete, live register to use communications you must pass.',
-	'This is why you cannot cancel your orders once you have paid for them check before making payments.',
-	'It is not possible to write and distribute personal ads without the permission of the admin.',
-	'All your actions are under the control of our restaurant administration, so please follow the general rules.',
+	'By creating a CoffeeMate account, you agree to receive order updates through the app.',
+	'Once an order moves into preparation, it can no longer be cancelled — please review your cup before paying.',
+	'Prices are shown in Korean won (₩) and include a flat delivery fee added at checkout.',
+	'All orders are subject to CoffeeMate\'s general store policies and staff discretion.',
+	'Photos on the menu are for illustration — actual presentation may vary slightly.',
+	'We may update these terms from time to time; continued use of CoffeeMate means you accept the latest version.',
 ];

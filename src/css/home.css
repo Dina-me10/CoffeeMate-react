@@ -122,106 +122,6 @@
   margin-top: 8px;
 }
 
-/* ============ SALE (original, restored) ============ */
-
-.sale .sale-header {
-  text-align: center;
-  padding-top: 60px;
-  margin-bottom: 40px;
-}
-
-.sale .sale-title {
-  font-family: "Fraunces", serif !important;
-  font-weight: 600 !important;
-}
-
-.sale .sale-card {
-  position: relative;
-  border-radius: 12px;
-  overflow: hidden;
-  background-color: #ffffff;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-  transition: transform 0.3s ease;
-  cursor: pointer;
-}
-
-.sale .sale-card:hover {
-  transform: translateY(-6px);
-}
-
-.sale .sale-chip {
-  position: absolute !important;
-  top: 12px;
-  left: 12px;
-  z-index: 2;
-  background-color: #2f3e36 !important;
-  color: #fff !important;
-  font-weight: 600 !important;
-}
-
-.sale .sale-img-wrap {
-  overflow: hidden;
-}
-
-.sale .sale-img {
-  display: block;
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-  border-radius: 0 !important;
-  transition: border-radius 0.4s ease, transform 0.4s ease;
-}
-
-.sale .sale-card:hover .sale-img {
-  border-radius: 50% 50% 0 0 !important;
-  transform: scale(1.05);
-}
-
-.sale .sale-info {
-  padding: 20px;
-  text-align: center;
-}
-
-.sale .sale-name {
-  font-family: "Fraunces", serif !important;
-}
-
-.sale .sale-prices {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 8px;
-}
-
-.sale .sale-old-price {
-  text-decoration: line-through;
-  color: #999;
-}
-
-.sale .sale-new-price {
-  color: #2f3e36;
-  font-weight: 600;
-}
-
-.sale .sale-cta {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 40px;
-  padding-bottom: 60px;
-}
-
-.sale .sale-btn {
-  border-color: #2f3e36 !important;
-  color: #2f3e36 !important;
-  background-color: transparent !important;
-  padding: 8px 32px !important;
-}
-
-.sale .sale-btn:hover {
-  background-color: #2f3e36 !important;
-  color: #fff !important;
-}
-
 /* ============ POPULAR DISHES (blob/cartoon cards, filled) ============ */
 
 .homepage .popular-dishes-frame {
@@ -484,6 +384,8 @@
   text-align: center;
   cursor: pointer;
   animation: fadeUp 0.6s ease both;
+  background: transparent;
+  border: none;
 }
 
 .homepage .barista-photo-wrap {
@@ -540,7 +442,7 @@
 }
 
 
-/* ============ LOCATION (with parallax card) ============ */
+/* ============ LOCATION (light glass card, refined) ============ */
 
 .homepage .location-frame {
   width: 100%;
@@ -550,7 +452,8 @@
 .homepage .location-map-wrap {
   position: relative;
   width: 100%;
-  height: 520px;
+  height: 560px;
+  background: #ece3d4;
 }
 
 .homepage .location-map {
@@ -570,16 +473,15 @@
 
 .homepage .location-card {
   pointer-events: auto;
-  max-width: 380px;
-  padding: 36px;
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(14px);
+  max-width: 400px;
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(16px);
   border-radius: 20px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.15);
   border: 1px solid rgba(215, 182, 134, 0.4);
   animation: dropIn 0.6s ease both;
-  transition: transform 0.15s ease-out;
-  will-change: transform;
+  margin-left: 30px;
 }
 
 .homepage .location-eyebrow {
@@ -589,15 +491,20 @@
   letter-spacing: 3px;
   text-transform: uppercase;
   color: #2f3e36;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .homepage .location-title {
   font-family: "Fraunces", serif;
-  font-size: 30px;
-  font-weight: 700;
+  font-size: 28px;
+  font-weight: 600;
   color: #2b2320;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
+  line-height: 1.3;
+}
+.homepage .location-title em {
+  font-style: italic;
+  color: #c89b4a;
 }
 
 .homepage .location-row {
@@ -614,6 +521,266 @@
 
 .homepage .location-text {
   font-family: "Inter", sans-serif;
-  font-size: 15px;
+  font-size: 14px;
   color: #4a453f;
+}
+
+.homepage .hours-ticket {
+  margin: 18px 0;
+  padding: 16px 0;
+  border-top: 1px dashed #d7b686;
+  border-bottom: 1px dashed #d7b686;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.homepage .hours-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  color: #4a453f;
+}
+.homepage .hours-row span:last-child {
+  color: #c89b4a;
+  font-weight: 600;
+}
+
+.homepage .location-cta {
+  display: inline-block;
+  margin-top: 22px;
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  color: #2b2320;
+  border-bottom: 2px solid #d7b686;
+  padding-bottom: 3px;
+}
+.homepage .location-cta:hover {
+  color: #c89b4a;
+}
+
+/* ============ BARISTA POPUP ============ */
+
+.barista-modal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.barista-popup {
+  width: min(560px, 92vw);
+  background: #fffdf9;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
+  outline: none;
+}
+
+.barista-popup-photo {
+  flex: 0 0 42%;
+  background-size: cover;
+  background-position: center;
+  background-color: #ece3d4;
+}
+
+.barista-popup-body {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.barista-popup-name {
+  font-family: "Fraunces", serif !important;
+  font-size: 26px !important;
+  color: #2b2320;
+}
+
+.barista-popup-specialty {
+  font-size: 13px !important;
+  color: #c89b4a;
+  font-weight: 600 !important;
+}
+
+.barista-popup-bio {
+  margin-top: 6px !important;
+  font-size: 14px !important;
+  line-height: 1.7 !important;
+  color: #4a453f;
+  opacity: 0.85;
+}
+
+@media (max-width: 640px) {
+  .barista-popup {
+    flex-direction: column;
+  }
+  .barista-popup-photo {
+    height: 180px;
+  }
+  .homepage .location-card {
+    margin: 0 16px;
+  }
+}
+
+/* ============ SALE POPUP (triggered by floating hero badge) ============ */
+
+.sale-popup-modal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.sale-popup-card {
+  position: relative;
+  width: min(720px, 100%);
+  background: #fffdf9;
+  border-radius: 20px;
+  padding: 44px;
+  outline: none;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.35);
+}
+
+.sale-popup-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: #f3ede3;
+  color: #2b2320;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sale-popup-close:hover {
+  background: #d7b686;
+}
+
+.sale-popup-title {
+  font-family: "Fraunces", serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #2b2320;
+  margin: 0;
+  text-align: center;
+}
+
+.sale-popup-sub {
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  color: #8a8178;
+  text-align: center;
+  margin: 10px 0 30px;
+}
+
+.sale-popup-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.sale-popup-empty {
+  text-align: center;
+  padding: 30px;
+  font-family: "Inter", sans-serif;
+  color: #8a8178;
+  border: 1px dashed #e6dac2;
+  border-radius: 14px;
+}
+
+.sale-popup-item {
+  background: #fff;
+  border: 1px solid #ece1cd;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.sale-popup-item:hover {
+  transform: translateY(-4px);
+  border-color: #d7b686;
+}
+
+.sale-popup-item-img {
+  position: relative;
+  height: 120px;
+  background-size: cover;
+  background-position: center;
+  background-color: #ece3d4;
+}
+.sale-popup-discount {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #2f3e36;
+  color: #fff;
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.sale-popup-item-body {
+  padding: 14px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sale-popup-item-body strong {
+  font-family: "Fraunces", serif;
+  font-size: 16px;
+  color: #2b2320;
+}
+.sale-popup-prices {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+.sale-popup-prices .old {
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  text-decoration: line-through;
+  color: #b3aa9c;
+}
+.sale-popup-prices .new {
+  font-family: "Inter", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #2f3e36;
+}
+
+.sale-popup-view-all {
+  display: block;
+  margin: 30px auto 0;
+  background: transparent;
+  border: 1px solid #2b2320;
+  color: #2b2320;
+  border-radius: 999px;
+  padding: 10px 24px;
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sale-popup-view-all:hover {
+  background: #2b2320;
+  color: #fff;
+}
+
+@media (max-width: 640px) {
+  .sale-popup-grid {
+    grid-template-columns: 1fr;
+  }
+  .sale-popup-card {
+    padding: 30px 22px;
+  }
 }

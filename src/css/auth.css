@@ -1,0 +1,99 @@
+.cm-auth-modal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.cm-auth-card {
+  width: min(760px, 100%);
+  background: #fffdf9;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.25);
+  outline: none;
+}
+
+.cm-auth-visual {
+  flex: 0 0 42%;
+  background: #2e1b12;
+  background-image: radial-gradient(circle at 20% 20%, rgba(215, 182, 134, 0.25), transparent 55%);
+  color: #f5e9d6;
+  padding: 44px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+.cm-auth-eyebrow {
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #d7b686;
+}
+
+.cm-auth-visual-title.MuiTypography-root {
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  font-size: 28px;
+  color: #f5e9d6;
+}
+
+.cm-auth-visual-text.MuiTypography-root {
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #d8c4a8;
+}
+
+.cm-auth-form {
+  flex: 1;
+  padding: 40px 36px;
+  justify-content: center;
+  background: #fffdf9;
+}
+
+.cm-auth-form-title.MuiTypography-root {
+  font-family: "Fraunces", serif;
+  font-size: 22px;
+  color: #2b2320;
+  margin-bottom: 6px;
+}
+
+.cm-auth-form .MuiOutlinedInput-notchedOutline {
+  border-color: #e6dac2;
+}
+.cm-auth-form .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: #c89b4a;
+}
+.cm-auth-form .Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #c89b4a !important;
+}
+
+.cm-auth-submit.MuiButton-root {
+  margin-top: 18px !important;
+  background: #2e1b12 !important;
+  color: #f5e9d6 !important;
+  border-radius: 999px !important;
+  padding: 10px 22px !important;
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: none !important;
+}
+
+.cm-auth-submit.MuiButton-root:hover {
+  background: #4b2e1f !important;
+}
+
+@media (max-width: 680px) {
+  .cm-auth-card {
+    flex-direction: column;
+  }
+  .cm-auth-visual {
+    padding: 28px 24px;
+  }
+}
