@@ -71,7 +71,7 @@ export default function ChosenProduct() {
       price: adjustedPrice,
       image: chosenProduct.productImages?.[0] || "",
     });
-    sweetTopSmallSuccessAlert("Added to your cup", 1000);
+    sweetTopSmallSuccessAlert("Added to your cart", 1000);
   };
 
   return (
@@ -149,7 +149,7 @@ export default function ChosenProduct() {
           </div>
 
           <Button variant="contained" className="add-to-cart-btn" onClick={handleAdd}>
-            Add to cup
+            Add to cart
           </Button>
         </Stack>
       </Container>

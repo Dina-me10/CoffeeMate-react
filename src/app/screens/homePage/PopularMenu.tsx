@@ -35,6 +35,11 @@ interface PopularMenuProps {
   popularProducts?: Product[];
 }
 
+/** ✏️ pick exactly which 3 products show here — just edit these names
+    (must match productName in the database exactly, case-insensitive).
+    if a name isn't found in the fetched products yet, its fallback text below is used instead. **/
+const FEATURED_PRODUCT_NAMES = ["Ice Tea", "Oatmilk Shaken Espresso", "Cold Brew"];
+
 /** builds a smooth curve (Catmull-Rom -> cubic Bezier) through a set of points **/
 function smoothPath(points: { x: number; y: number }[]) {
   if (points.length < 2) return "";
@@ -170,7 +175,10 @@ function PopularMenuRow({
       ref={ref}
       className={`popular-menu-row ${reverse ? "reverse" : ""} ${inView ? "in-view" : ""}`}
     >
-      <Box className="popular-menu-image-wrap">
+      <NavLinkAny
+        to={item._id.startsWith("fallback") ? "/products" : `/products/${item._id}`}
+        className="popular-menu-image-wrap"
+      >
         <Box className="popular-menu-blob" />
         <Box
           component="img"
@@ -178,7 +186,7 @@ function PopularMenuRow({
           alt={item.productName}
           className="popular-menu-image"
         />
-      </Box>
+      </NavLinkAny>
 
       <Box className="popular-menu-decor" aria-hidden="true">
         <svg viewBox="0 0 120 220" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -236,17 +244,22 @@ export default function PopularMenu(props: PopularMenuProps) {
   const { popularProducts = [] } = props;
   const wrapRef = useRef<HTMLDivElement | null>(null);
 
-  const list =
-    popularProducts.length > 0
-      ? popularProducts.slice(0, 3).map((p, i) => ({
-          _id: p._id,
-          productName: p.productName,
-          imagePath: p.productImages?.[0]
-            ? `${serverApi}/${p.productImages[0]}`
-            : "/img/sale1.jpg",
-          text: fallbackList[i]?.text || fallbackList[0].text,
-        }))
-      : fallbackList;
+  const list = FEATURED_PRODUCT_NAMES.map((name, i) => {
+    const match = popularProducts.find(
+      (p) => p.productName.toLowerCase() === name.toLowerCase()
+    );
+    if (match) {
+      return {
+        _id: match._id,
+        productName: match.productName,
+        imagePath: match.productImages?.[0]
+          ? `${serverApi}/${match.productImages[0]}`
+          : "/img/sale1.jpg",
+        text: fallbackList[i]?.text || fallbackList[0].text,
+      };
+    }
+    return fallbackList[i] || fallbackList[0];
+  });
 
   const { pathRef, box, length, offset } = useGapTrail(wrapRef, list.length);
 
@@ -254,7 +267,7 @@ export default function PopularMenu(props: PopularMenuProps) {
     <div className="popular-menu-frame">
       <Container>
         <Box className="popular-menu-header">
-          <Typography className="popular-menu-heading">RECOMMENDED MENU </Typography>
+          <Typography className="popular-menu-heading">Popular Menu</Typography>
         </Box>
 
         <Box className="popular-menu-rows" ref={wrapRef}>

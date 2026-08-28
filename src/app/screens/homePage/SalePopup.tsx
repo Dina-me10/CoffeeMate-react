@@ -2,8 +2,6 @@ import React, { useEffect, useState } from "react";
 import { Backdrop, Fade, Modal } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import { useHistory } from "react-router-dom";
-import { useGlobals } from "../../hooks/useGlobals";
-import { sweetTopSmallSuccessAlert } from "../../../lib/sweetAlert";
 import { Product } from "../../../lib/types/product";
 import { ProductCollection } from "../../../lib/enums/product.enum";
 import ProductService from "../../services/ProductService";
@@ -16,7 +14,6 @@ interface SalePopupProps {
 
 export default function SalePopup(props: SalePopupProps) {
   const { open, onClose } = props;
-  const { onAdd } = useGlobals();
   const history = useHistory();
   const [saleItems, setSaleItems] = useState<Product[]>([]);
 
@@ -29,16 +26,9 @@ export default function SalePopup(props: SalePopupProps) {
       .catch((err) => console.log(err));
   }, [open]);
 
-  const handleAdd = (item: Product) => {
-    onAdd({
-      _id: item._id,
-      quantity: 1,
-      name: item.productName,
-      price: item.productPrice,
-      image: item.productImages?.[0] || "",
-    });
-    sweetTopSmallSuccessAlert("Added to your cup", 1000);
+  const handleView = (item: Product) => {
     onClose();
+    history.push(`/products/${item._id}`);
   };
 
   return (
@@ -66,7 +56,7 @@ export default function SalePopup(props: SalePopupProps) {
               {saleItems.map((item) => {
                 const imagePath = item.productImages?.[0] ? `${serverApi}/${item.productImages[0]}` : "/img/sale1.jpg";
                 return (
-                  <button key={item._id} className="sale-popup-item" onClick={() => handleAdd(item)}>
+                  <button key={item._id} className="sale-popup-item" onClick={() => handleView(item)}>
                     <div className="sale-popup-item-img" style={{ backgroundImage: `url(${imagePath})` }}>
                       <span className="sale-popup-discount">SALE</span>
                     </div>

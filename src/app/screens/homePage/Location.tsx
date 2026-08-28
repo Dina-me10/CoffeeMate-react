@@ -5,9 +5,9 @@ import InstagramIcon from "@mui/icons-material/Instagram";
 import PhoneRoundedIcon from "@mui/icons-material/PhoneRounded";
 
 const hours = [
-  { day: "Mon – Fri", time: "06:30 – 22:00" },
-  { day: "Saturday", time: "07:30 – 23:00" },
-  { day: "Sunday", time: "08:00 – 21:00" },
+  { day: "Mon – Fri", time: "09:30 – 22:00" },
+  { day: "Saturday", time: "010:30 – 23:00" },
+  { day: "Sunday", time: "11:00 – 21:00" },
 ];
 
 export default function Location() {
@@ -24,8 +24,8 @@ export default function Location() {
               <br />
               Suyeong-gu, Busan
             </Typography>
-            <a className="location-phone" href="tel:+821012345678">
-              <PhoneRoundedIcon fontSize="small" /> +82 10 1234 5678
+            <a className="location-phone" href="tel:+8210-3255-0410">
+              <PhoneRoundedIcon fontSize="small" /> +82 10 3255 0410
             </a>
             <Box className="location-socials">
               <a href="#" aria-label="Facebook">

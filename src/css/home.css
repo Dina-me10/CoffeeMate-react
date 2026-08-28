@@ -847,6 +847,39 @@
   padding: 20px;
 }
 
+@keyframes salePopBurst {
+  0% {
+    opacity: 0;
+    transform: translate(38vw, -34vh) scale(0.15) rotate(24deg);
+  }
+  55% {
+    opacity: 1;
+    transform: translate(-1.5%, 1.5%) scale(1.06) rotate(-2deg);
+  }
+  75% {
+    transform: translate(0.5%, -0.5%) scale(0.97) rotate(1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes salePopGlow {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  35% {
+    opacity: 0.55;
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
 .sale-popup-card {
   position: relative;
   width: min(720px, 100%);
@@ -855,6 +888,26 @@
   padding: 44px;
   outline: none;
   box-shadow: 0 40px 90px rgba(0, 0, 0, 0.35);
+  transform-origin: 88% 12%;
+  animation: salePopBurst 0.75s cubic-bezier(0.2, 1.6, 0.3, 1) both;
+}
+
+.sale-popup-card::before {
+  content: "";
+  position: absolute;
+  inset: -30px;
+  border-radius: 32px;
+  background: radial-gradient(circle, rgba(215, 182, 134, 0.55) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+  animation: salePopGlow 0.75s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sale-popup-card,
+  .sale-popup-card::before {
+    animation: none;
+  }
 }
 
 .sale-popup-close {

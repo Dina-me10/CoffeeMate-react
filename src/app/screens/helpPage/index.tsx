@@ -68,29 +68,40 @@ export default function HelpPage() {
 
             <TabPanel value={"3"}>
               <Stack className={"admin-letter-box"}>
-                <Box className={"admin-letter-intro"}>
-                  <span>Feel free to ask questions ! </span>
-                  <p>Questions, feedback, or a mishap with your order — send us a note.</p>
+                <Box className={"admin-letter-photo"}>
+                  <Box
+                    component="img"
+                    src="/img/contact-barista.jpg"
+                    alt="CoffeeMate barista"
+                    className={"admin-letter-photo-img"}
+                  />
                 </Box>
-                <form className={"admin-letter-frame"} onSubmit={handleContactSubmit}>
-                  <div className={"admin-input-box"}>
-                    <label>Your name</label>
-                    <input type={"text"} name={"memberNick"} placeholder={"Your name"} required />
-                  </div>
-                  <div className={"admin-input-box"}>
-                    <label>Your email</label>
-                    <input type={"email"} name={"memberEmail"} placeholder={"you@example.com"} required />
-                  </div>
-                  <div className={"admin-input-box"}>
-                    <label>Message</label>
-                    <textarea name={"memberMsg"} placeholder={"Your message"} required />
-                  </div>
-                  <Box display={"flex"} justifyContent={"flex-end"} sx={{ mt: "20px" }}>
-                    <Button type={"submit"} variant="contained" className="contact-submit">
-                      Send
-                    </Button>
+
+                <Box className={"admin-letter-right"}>
+                  <Box className={"admin-letter-intro"}>
+                    <span>Feel free to ask questions ! </span>
+                    <p>Questions, feedback, or a mishap with your order — send us a note.</p>
                   </Box>
-                </form>
+                  <form className={"admin-letter-frame"} onSubmit={handleContactSubmit}>
+                    <div className={"admin-input-box"}>
+                      <label>Your name</label>
+                      <input type={"text"} name={"memberNick"} placeholder={"Your name"} required />
+                    </div>
+                    <div className={"admin-input-box"}>
+                      <label>Your email</label>
+                      <input type={"email"} name={"memberEmail"} placeholder={"you@example.com"} required />
+                    </div>
+                    <div className={"admin-input-box"}>
+                      <label>Message</label>
+                      <textarea name={"memberMsg"} placeholder={"Your message"} required />
+                    </div>
+                    <Box display={"flex"} justifyContent={"flex-end"} sx={{ mt: "20px" }}>
+                      <Button type={"submit"} variant="contained" className="contact-submit">
+                        Send
+                      </Button>
+                    </Box>
+                  </form>
+                </Box>
               </Stack>
             </TabPanel>
           </Stack>
