@@ -1,6 +1,7 @@
 import React from "react";
 import { Box, Container, Typography } from "@mui/material";
-import RoomRoundedIcon from "@mui/icons-material/RoomRounded";
+import FacebookRoundedIcon from "@mui/icons-material/FacebookRounded";
+import InstagramIcon from "@mui/icons-material/Instagram";
 import PhoneRoundedIcon from "@mui/icons-material/PhoneRounded";
 
 const hours = [
@@ -12,49 +13,53 @@ const hours = [
 export default function Location() {
   return (
     <div className="location-frame">
-      <Box className="location-map-wrap">
+      <Container>
+      
+
+        <Box className="location-info-row">
+          <Box className="location-info-col">
+            <Typography className="location-shop-name">CoffeeMate</Typography>
+            <Typography className="location-address">
+              Gwangan-ro 210
+              <br />
+              Suyeong-gu, Busan
+            </Typography>
+            <a className="location-phone" href="tel:+821012345678">
+              <PhoneRoundedIcon fontSize="small" /> +82 10 1234 5678
+            </a>
+            <Box className="location-socials">
+              <a href="#" aria-label="Facebook">
+                <FacebookRoundedIcon />
+              </a>
+              <a href="#" aria-label="Instagram">
+                <InstagramIcon />
+              </a>
+            </Box>
+          </Box>
+
+          <Box className="location-illustration" aria-hidden="true">
+            <Box component="img" src="/img/cafe-sketch.png" alt="" className="location-illustration-img" />
+          </Box>
+
+          <Box className="location-hours-col">
+            <Typography className="location-hours-heading">Hours</Typography>
+            {hours.map((h) => (
+              <div className="location-hours-line" key={h.day}>
+                <strong>{h.day}</strong>
+                <span>{h.time}</span>
+              </div>
+            ))}
+          </Box>
+        </Box>
+      </Container>
+
+      <Box className="location-map-frame">
         <Box
           component="iframe"
-          className="location-map"
+          className="location-map-dark"
           src="https://www.google.com/maps?q=Busan&output=embed"
           loading="lazy"
         />
-        <Container className="location-container">
-          <Box className="location-card">
-            <Typography className="location-eyebrow">Find Us</Typography>
-            <Typography className="location-title">
-              One address, <em>always open</em> for a chat
-            </Typography>
-
-            <Box className="location-row">
-              <RoomRoundedIcon className="location-icon" />
-              <Typography className="location-text">Kyungsung Univ. St 27, Nam-gu, Busan</Typography>
-            </Box>
-
-            <Box className="hours-ticket">
-              {hours.map((h) => (
-                <div className="hours-row" key={h.day}>
-                  <span>{h.day}</span>
-                  <span>{h.time}</span>
-                </div>
-              ))}
-            </Box>
-
-            <Box className="location-row" sx={{ mt: "6px" }}>
-              <PhoneRoundedIcon className="location-icon" />
-              <Typography className="location-text">+82 10 1234 5678</Typography>
-            </Box>
-
-            <a
-              className="location-cta"
-              href="https://maps.google.com/?q=Kyungsung+University+Busan"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Get directions →
-            </a>
-          </Box>
-        </Container>
       </Box>
     </div>
   );

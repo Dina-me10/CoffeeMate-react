@@ -254,7 +254,7 @@ export default function PopularMenu(props: PopularMenuProps) {
     <div className="popular-menu-frame">
       <Container>
         <Box className="popular-menu-header">
-          <Typography className="popular-menu-heading">Popular Menu</Typography>
+          <Typography className="popular-menu-heading">RECOMMENDED MENU </Typography>
         </Box>
 
         <Box className="popular-menu-rows" ref={wrapRef}>
