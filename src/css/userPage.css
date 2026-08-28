@@ -6,6 +6,7 @@
 .user-page-hero {
   background: #fffdf9;
   padding: 56px 0 44px;
+  border-bottom: 1px solid rgba(215, 182, 134, 0.3);
 }
 
 .my-page-frame {
@@ -17,60 +18,144 @@
   max-width: 1180px;
   margin: 0 auto;
 }
+
+/* ============ SHARED "ESPRESSO TICKET" MOTIF ============ */
+/* dark-roast cards against the light cream page: a bold figure/ground
+   flip. punched perforation across the top ties both cards together
+   as one system, like a stamped coffee passport. */
+
+@keyframes stampSpin {
+  from { transform: translateX(-50%) rotate(0deg); }
+  to   { transform: translateX(-50%) rotate(360deg); }
+}
+
+.my-page-left,
+.my-page-right .order-info-box {
+  position: relative;
+  background:
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 7px
+    ),
+    linear-gradient(165deg, #5a4a3a 0%, #453829 100%);
+  border: 1px solid rgba(215, 182, 134, 0.4);
+  border-radius: 6px 6px 22px 22px;
+  box-shadow: 0 24px 48px rgba(20, 15, 12, 0.28);
+  transition: transform 0.45s ease, box-shadow 0.45s ease;
+}
+
+.my-page-left::before,
+.my-page-right .order-info-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background-image: radial-gradient(circle 5px, #f3ede3 5px, transparent 5.5px);
+  background-size: 24px 12px;
+  background-position: 12px -6px;
+  background-repeat: repeat-x;
+  pointer-events: none;
+}
+
+.my-page-left:hover,
+.my-page-right .order-info-box:hover {
+  transform: perspective(900px) rotateX(1deg) rotateY(-1deg) translateY(-3px);
+  box-shadow: 0 32px 60px rgba(20, 15, 12, 0.36);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .my-page-left,
+  .my-page-right .order-info-box {
+    transition: none;
+  }
+  .my-page-left:hover,
+  .my-page-right .order-info-box:hover {
+    transform: none;
+  }
+}
+
+/* ============ LEFT CARD ============ */
+
 .my-page-left {
   flex: 1 1 600px;
-  background: #fffdf9;
-  border: 1px solid rgba(215, 182, 134, 0.35);
-  border-radius: 16px;
-  padding: 30px;
+  padding: 40px 36px 32px;
 }
+
 .my-page-right {
   flex: 0 0 300px;
 }
 
 .menu-name {
   font-family: "Fraunces", serif;
-  font-size: 20px;
-  color: #2b2320;
-  margin-bottom: 20px;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #f3ede3;
+  margin-bottom: 26px;
+  padding-bottom: 16px;
+  border-bottom: 1px dashed rgba(215, 182, 134, 0.4);
 }
 
 .settings {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 24px;
 }
+
+/* ---- photo upload ---- */
+
 .member-media-frame {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 22px;
+  padding: 18px 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px dashed rgba(215, 182, 134, 0.4);
+  border-radius: 14px;
 }
 .mb-image {
   width: 84px;
   height: 84px;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid #c89b4a;
+  border: 3px solid #d7b686;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  transition: transform 0.3s ease;
+}
+.member-media-frame:hover .mb-image {
+  transform: scale(1.04);
 }
 .media-change-box span {
   font-family: "Inter", sans-serif;
   font-weight: 600;
   font-size: 14px;
-  color: #2b2320;
+  color: #f3ede3;
 }
 .media-change-box p {
   font-family: "Inter", sans-serif;
   font-size: 12px;
-  color: #8a8178;
-  margin: 2px 0 8px;
+  color: rgba(243, 237, 227, 0.55);
+  margin: 2px 0 10px;
 }
 .up-del-box .MuiButton-root {
   min-width: 0;
-  padding: 6px 12px;
-  background: rgba(215, 182, 134, 0.25);
-  color: #c89b4a;
-  border-radius: 8px;
+  padding: 7px 14px;
+  background: rgba(215, 182, 134, 0.18);
+  color: #d7b686;
+  border-radius: 999px;
+  transition: background 0.25s ease, color 0.25s ease;
 }
+.up-del-box .MuiButton-root:hover {
+  background: #d7b686;
+  color: #3a2f24;
+}
+
+/* ---- inputs: gold fill-in lines on dark ground ---- */
 
 .input-frame {
   display: flex;
@@ -81,87 +166,162 @@
 .short-input {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
   flex: 1;
   min-width: 200px;
 }
 .spec-label {
   font-family: "Inter", sans-serif;
-  font-size: 12px;
+  font-size: 11.5px;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #c89b4a;
-  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #d7b686;
+  font-weight: 700;
 }
 .spec-input,
 .spec-textarea {
-  border: 1px solid rgba(215, 182, 134, 0.45);
-  border-radius: 8px;
-  padding: 12px 14px;
+  border: none;
+  border-bottom: 1.5px dashed rgba(215, 182, 134, 0.4);
+  border-radius: 0;
+  padding: 10px 4px;
   font-family: "Inter", sans-serif;
-  font-size: 14px;
-  background: #f3ede3;
-  color: #2b2320;
+  font-size: 14.5px;
+  background: transparent;
+  color: #f3ede3;
+  caret-color: #d7b686;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+.spec-input::placeholder,
+.spec-textarea::placeholder {
+  color: rgba(243, 237, 227, 0.35);
+}
+.spec-input:hover,
+.spec-textarea:hover {
+  border-bottom-color: rgba(215, 182, 134, 0.75);
+}
+.spec-input:focus,
+.spec-textarea:focus {
+  outline: none;
+  border-bottom: 1.5px solid #d7b686;
+  background: rgba(215, 182, 134, 0.06);
 }
 .spec-textarea {
-  min-height: 90px;
+  min-height: 84px;
   resize: vertical;
+  border: 1.5px dashed rgba(215, 182, 134, 0.4);
+  border-radius: 10px;
+  padding: 12px 14px;
 }
+.spec-textarea:focus {
+  border: 1.5px solid #d7b686;
+}
+
 .save-box {
   display: flex;
   justify-content: flex-end;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(215, 182, 134, 0.4);
 }
 .save-btn.MuiButton-root {
-  background: #c89b4a !important;
-  color: #2b2320 !important;
+  background: #d7b686 !important;
+  color: #3a2f24 !important;
   border-radius: 999px !important;
-  padding: 10px 26px !important;
+  padding: 11px 30px !important;
   text-transform: none !important;
   font-weight: 700 !important;
+  letter-spacing: 0.01em;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.3) !important;
+  transition: transform 0.2s ease, background 0.25s ease, box-shadow 0.25s ease !important;
 }
 .save-btn.MuiButton-root:hover {
-  background: #8a6a2f !important;
+  background: #eccd9c !important;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.4) !important;
+}
+.save-btn.MuiButton-root:active {
+  transform: translateY(0) scale(0.98);
 }
 
+/* ============ RIGHT CARD: membership / stamp card ============ */
+
 .my-page-right .order-info-box {
-  background: #fffdf9;
-  border: 1px solid rgba(215, 182, 134, 0.35);
-  border-radius: 16px;
-  padding: 26px;
+  padding: 40px 26px 30px;
+  text-align: center;
 }
+
+.my-page-right .order-info-box > div:first-of-type {
+  position: relative;
+}
+
+/* rotating dashed "stamp" ring behind the avatar */
+.my-page-right .order-info-box > div:first-of-type::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 118px;
+  height: 118px;
+  border: 1.5px dashed rgba(215, 182, 134, 0.5);
+  border-radius: 50%;
+  transform: translateX(-50%);
+  animation: stampSpin 50s linear infinite;
+  z-index: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .my-page-right .order-info-box > div:first-of-type::before {
+    animation: none;
+  }
+}
+
 .my-page-right .order-user-avatar {
-  width: 90px;
-  height: 90px;
+  position: relative;
+  z-index: 1;
+  width: 96px;
+  height: 96px;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid #c89b4a;
+  border: 3px solid #d7b686;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
 }
 .my-page-right .order-user-name {
+  position: relative;
+  z-index: 1;
   font-family: "Fraunces", serif;
-  font-size: 19px;
-  margin-top: 10px;
-  color: #2b2320;
+  font-size: 20px;
+  font-weight: 600;
+  margin-top: 16px;
+  color: #f3ede3;
 }
 .my-page-right .order-user-prof {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
   font-family: "Inter", sans-serif;
-  font-size: 12px;
-  color: #c89b4a;
-  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #3a2f24;
+  background: #d7b686;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-top: 9px;
 }
 .order-user-address-txt {
   font-family: "Inter", sans-serif;
   font-size: 12px;
-  color: #6b6255;
-  margin-top: 6px;
+  color: rgba(243, 237, 227, 0.6);
+  margin-top: 10px;
   text-align: center;
 }
 .user-desc {
-  margin-top: 18px;
-  padding-top: 18px;
-  border-top: 1px solid rgba(215, 182, 134, 0.4);
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px dashed rgba(215, 182, 134, 0.4);
   font-family: "Inter", sans-serif;
   font-size: 13px;
-  line-height: 1.7;
-  color: #6b6255;
+  line-height: 1.75;
+  color: rgba(243, 237, 227, 0.65);
   text-align: center;
 }

@@ -44,7 +44,7 @@ export default function UserPage() {
                 />
                 <span className={"order-user-name"}>{authMember?.memberNick}</span>
                 <span className={"order-user-prof"}>
-                  {authMember?.memberType === MemberType.CAFE ? "Staff" : "Member"} · {authMember?.memberPoints ?? 0} points
+                  {authMember?.memberType === MemberType.CAFE ? "Staff" : "Member"}
                 </span>
                 <span className={"order-user-address-txt"}>
                   {authMember?.memberAddress ? authMember.memberAddress : "No address on file"}

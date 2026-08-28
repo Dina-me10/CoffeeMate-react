@@ -27,8 +27,8 @@ export default function HelpPage() {
     <div className={"help-page"}>
       <div className="help-hero">
         <Container>
-          <Typography className="products-eyebrow">We're here to help</Typography>
-          <Typography className="products-title">Support &amp; Answers</Typography>
+          <Typography className="products-eyebrow"> Questions / Answers </Typography>
+          <Typography className="products-title">We`re here to help </Typography>
         </Container>
       </div>
       <Container className={"help-container"}>
@@ -69,7 +69,7 @@ export default function HelpPage() {
             <TabPanel value={"3"}>
               <Stack className={"admin-letter-box"}>
                 <Box className={"admin-letter-intro"}>
-                  <span>Say hello</span>
+                  <span>Feel free to ask questions ! </span>
                   <p>Questions, feedback, or a mishap with your order — send us a note.</p>
                 </Box>
                 <form className={"admin-letter-frame"} onSubmit={handleContactSubmit}>

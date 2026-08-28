@@ -22,6 +22,9 @@
 }
 .order-right {
   flex: 0 0 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .order-nav-frame {
@@ -165,41 +168,120 @@
   border-radius: 16px;
 }
 
-.order-info-box {
-  background: #fffdf9;
-  border: 1px solid rgba(215, 182, 134, 0.35);
-  border-radius: 16px;
-  padding: 22px;
+/* ============ RIGHT-SIDE CARDS: same dark espresso ticket-stamp
+   system used on My Page (member card + payment card) ============ */
+
+@keyframes stampSpin {
+  from { transform: translateX(-50%) rotate(0deg); }
+  to   { transform: translateX(-50%) rotate(360deg); }
 }
+
+.order-info-box {
+  position: relative;
+  background:
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 7px
+    ),
+    linear-gradient(165deg, #5a4a3a 0%, #453829 100%);
+  border: 1px solid rgba(215, 182, 134, 0.4);
+  border-radius: 6px 6px 22px 22px;
+  box-shadow: 0 20px 40px rgba(20, 15, 12, 0.24);
+  padding: 30px 24px 26px;
+  color: #f3ede3;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.order-info-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background-image: radial-gradient(circle 5px, #f3ede3 5px, transparent 5.5px);
+  background-size: 24px 12px;
+  background-position: 12px -6px;
+  background-repeat: repeat-x;
+  pointer-events: none;
+}
+.order-info-box:hover {
+  transform: perspective(900px) rotateX(1deg) rotateY(-1deg) translateY(-3px);
+  box-shadow: 0 28px 50px rgba(20, 15, 12, 0.32);
+}
+@media (prefers-reduced-motion: reduce) {
+  .order-info-box {
+    transition: none;
+  }
+  .order-info-box:hover {
+    transform: none;
+  }
+}
+
 .member-box {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 4px;
+  padding-top: 14px;
+}
+.member-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 96px;
+  height: 96px;
+  border: 1.5px dashed rgba(215, 182, 134, 0.5);
+  border-radius: 50%;
+  transform: translateX(-50%);
+  animation: stampSpin 50s linear infinite;
+  z-index: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .member-box::before {
+    animation: none;
+  }
 }
 .order-user-avatar {
+  position: relative;
+  z-index: 1;
   width: 76px;
   height: 76px;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid #c89b4a;
+  border: 3px solid #d7b686;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
 }
 .order-user-name {
+  position: relative;
+  z-index: 1;
   font-family: "Fraunces", serif;
   font-size: 18px;
-  color: #2b2320;
+  color: #f3ede3;
   margin-top: 8px;
 }
 .order-user-prof {
+  position: relative;
+  z-index: 1;
   font-family: "Inter", sans-serif;
-  font-size: 12px;
-  color: #c89b4a;
+  font-size: 11px;
+  font-weight: 700;
+  color: #3a2f24;
+  background: #d7b686;
   text-transform: uppercase;
   letter-spacing: 0.06em;
+  padding: 3px 11px;
+  border-radius: 999px;
+  margin-top: 4px;
 }
 .liner {
-  height: 1px;
-  background: rgba(215, 182, 134, 0.4);
+  height: 0;
+  border-top: 1px dashed rgba(215, 182, 134, 0.4);
+  background: none;
   margin: 16px 0;
 }
 .order-user-address {
@@ -208,7 +290,16 @@
   align-items: flex-start;
   font-family: "Inter", sans-serif;
   font-size: 13px;
-  color: #4a453f;
+  color: rgba(243, 237, 227, 0.75);
+}
+.order-user-address .MuiSvgIcon-root {
+  color: #d7b686;
+}
+
+/* ---- payment card content ---- */
+
+.order-info-box .MuiTypography-root {
+  color: #f3ede3;
 }
 
 .payment-box {
@@ -218,17 +309,24 @@
 }
 .card-input,
 .card-half-input {
-  border: 1px solid rgba(215, 182, 134, 0.45);
+  border: 1px solid rgba(215, 182, 134, 0.4);
   border-radius: 8px;
   padding: 10px 12px;
   font-family: "Inter", sans-serif;
   font-size: 13px;
-  background: #f3ede3;
-  color: #2b2320;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f3ede3;
+  transition: border-color 0.25s ease, background 0.25s ease;
 }
 .card-input::placeholder,
 .card-half-input::placeholder {
-  color: #8a8178;
+  color: rgba(243, 237, 227, 0.45);
+}
+.card-input:focus,
+.card-half-input:focus {
+  outline: none;
+  border-color: #d7b686;
+  background: rgba(255, 255, 255, 0.1);
 }
 .card-row {
   display: flex;
@@ -243,10 +341,13 @@
   gap: 8px;
   margin-top: 4px;
 }
+.cards-box .MuiSvgIcon-root {
+  color: #d7b686;
+}
 .mock-note {
   font-family: "Inter", sans-serif;
   font-size: 11px;
-  color: #8a8178;
+  color: rgba(243, 237, 227, 0.6);
 }
 
 @media (max-width: 900px) {
