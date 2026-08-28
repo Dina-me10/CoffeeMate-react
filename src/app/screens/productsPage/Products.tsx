@@ -97,18 +97,24 @@ export default function Products() {
     sweetTopSmallSuccessAlert("Added to your cup", 900);
   };
 
-  const renderCard = (product: Product) => {
+  const CARD_TILTS = [-3, 2, -1.5, 2.5, -2, 1.5, -1, 3];
+
+  const renderCard = (product: Product, index: number) => {
     const imagePath = product.productImages?.[0] ? `${serverApi}/${product.productImages[0]}` : "/img/sale1.jpg";
+    const tilt = CARD_TILTS[index % CARD_TILTS.length];
     return (
-      <div className="dk-menu-card" key={product._id} onClick={() => history.push(`/products/${product._id}`)}>
-        <div className="dk-menu-card-thumb" style={{ backgroundImage: `url(${imagePath})` }} />
-        <div className="dk-menu-card-body">
-          <div className="dk-menu-card-top">
-            <strong>{product.productName}</strong>
-            <span className="dk-menu-card-price">{product.productPrice.toLocaleString()}₩</span>
-          </div>
-          <p>{product.productDesc || "A CoffeeMate favorite, made fresh."}</p>
+      <div
+        className="dk-menu-card"
+        key={product._id}
+        style={{ "--tilt": `${tilt}deg` } as React.CSSProperties}
+        onClick={() => history.push(`/products/${product._id}`)}
+      >
+        <div className="dk-menu-card-photo">
+          <div className="dk-menu-card-thumb" style={{ backgroundImage: `url(${imagePath})` }} />
+          <span className="dk-menu-card-caption">{product.productName}</span>
+          <span className="dk-menu-card-price-tag">{product.productPrice.toLocaleString()}₩</span>
         </div>
+        <p className="dk-menu-card-desc">{product.productDesc || "A CoffeeMate favorite, made fresh."}</p>
         <button className="dk-menu-card-add" onClick={(e) => quickAddHandler(e, product)}>
           <ShoppingCartIcon fontSize="small" />
         </button>

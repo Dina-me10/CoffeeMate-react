@@ -55,7 +55,7 @@ export default function Footer() {
                 >
                   <Box flexDirection={"row"} className={"find-us"}>
                     <span>L.</span>
-                    <div>Sahagu, Busan</div>
+                    <div>Busan</div>
                   </Box>
                   <Box className={"find-us"}>
                     <span>P.</span>
