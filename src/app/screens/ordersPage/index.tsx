@@ -4,7 +4,6 @@ import Tabs from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
 import TabContext from "@mui/lab/TabContext";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
-import CreditCardIcon from "@mui/icons-material/CreditCard";
 import PausedOrders from "./PausedOrders";
 import ProcessOrders from "./ProcessOrders";
 import FinishedOrders from "./FinishedOrders";
@@ -97,20 +96,6 @@ export default function OrdersPage() {
               <LocationOnIcon sx={{ color: "#c89b4a" }} />
               <div className={"spec-address-txt"}>{authMember?.memberAddress ? authMember.memberAddress : "No address on file"}</div>
             </Box>
-          </Box>
-
-          <Box className={"order-info-box payment-box"} sx={{ mt: "15px" }}>
-            <span className="products-eyebrow">Payment (mock)</span>
-            <input type={"text"} placeholder={"Card number : **** 4090 2002 7495"} className={"card-input"} />
-            <div className="card-row">
-              <input type={"text"} placeholder={"07 / 28"} className={"card-half-input"} />
-              <input type={"text"} placeholder={"CVV : 010"} className={"card-half-input"} />
-            </div>
-            <input type={"text"} placeholder={"Name on card"} className={"card-input"} />
-            <div className="cards-box">
-              <CreditCardIcon sx={{ color: "#c89b4a" }} />
-              <span className="mock-note">Payment is simulated in this demo</span>
-            </div>
           </Box>
         </Stack>
       </Container>

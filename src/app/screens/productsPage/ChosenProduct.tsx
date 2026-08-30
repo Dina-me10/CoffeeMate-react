@@ -48,12 +48,18 @@ export default function ChosenProduct() {
     }
   }, [chosenProduct]);
 
-  if (!chosenProduct) return null;
+  const images = chosenProduct?.productImages?.length ? chosenProduct.productImages : ["sale1.jpg"];
 
-  const images = chosenProduct.productImages?.length ? chosenProduct.productImages : ["sale1.jpg"];
-  const mainImage = images[activeImage]?.startsWith?.("sale")
-    ? `/img/${images[activeImage]}`
-    : `${serverApi}/${images[activeImage]}`;
+  useEffect(() => {
+    if (!chosenProduct || images.length <= 1) return;
+    const timer = setInterval(() => {
+      setActiveImage((prev) => (prev + 1) % images.length);
+    }, 1500);
+    return () => clearInterval(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [chosenProduct?._id, images.length]);
+
+  if (!chosenProduct) return null;
 
   const isDrink =
     chosenProduct.productCollection === ProductCollection.TEA ||
@@ -85,7 +91,18 @@ export default function ChosenProduct() {
 
       <Container className={"product-container"}>
         <Stack className={"chosen-gallery"}>
-          <Box className="chosen-main-img" sx={{ backgroundImage: `url(${mainImage})` }} />
+          <Box className="chosen-main-img-wrap" key={chosenProduct._id}>
+            {images.map((img: string, i: number) => {
+              const src = img.startsWith("sale") ? `/img/${img}` : `${serverApi}/${img}`;
+              return (
+                <Box
+                  key={i}
+                  className={`chosen-main-img ${i === activeImage ? "active" : ""}`}
+                  sx={{ backgroundImage: `url(${src})` }}
+                />
+              );
+            })}
+          </Box>
           {images.length > 1 ? (
             <Stack direction="row" className="chosen-thumb-row">
               {images.map((img: string, i: number) => {

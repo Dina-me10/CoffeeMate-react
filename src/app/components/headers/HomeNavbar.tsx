@@ -69,6 +69,12 @@ export default function HomeNavbar(props: HomeNavbarProps) {
       {/* TOP WHITE NAV */}
       <div className="top-nav">
         <Container className="top-nav-container">
+          <Box>
+            <NavLinkAny to="/">
+              <img className="brand-logo" src="/icons/logo.svg" alt="CoffeeMate" />
+            </NavLinkAny>
+          </Box>
+
           <Stack className="links" direction="row">
             <Box className="hover-line">
               <NavLinkAny to="/" exact activeClassName="active-link">

@@ -94,7 +94,7 @@ export default function Products() {
       price: product.productPrice,
       image: product.productImages?.[0] || "",
     });
-    sweetTopSmallSuccessAlert("Added to your cup", 900);
+    sweetTopSmallSuccessAlert("Added to your Cart", 900);
   };
 
   const CARD_TILTS = [-3, 2, -1.5, 2.5, -2, 1.5, -1, 3];

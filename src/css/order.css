@@ -355,3 +355,83 @@
     flex: 1 1 100%;
   }
 }
+
+/* ===================== CHECKOUT EXPAND (Adidas-style, inline) ===================== */
+
+.checkout-expand {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px dashed rgba(215, 182, 134, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.checkout-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.checkout-label {
+  font-family: "Fraunces", serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #2b2320;
+}
+
+.checkout-input,
+.checkout-half-input {
+  border: 1px solid rgba(215, 182, 134, 0.4);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  background: #fffdf9;
+  color: #2b2320;
+  transition: border-color 0.25s ease;
+}
+.checkout-input::placeholder,
+.checkout-half-input::placeholder {
+  color: #b3a999;
+}
+.checkout-input:focus,
+.checkout-half-input:focus {
+  outline: none;
+  border-color: #c89b4a;
+}
+
+.checkout-card-row {
+  display: flex;
+  gap: 10px;
+}
+.checkout-half-input {
+  flex: 1;
+}
+
+.shipping-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid rgba(215, 182, 134, 0.4);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  color: #2b2320;
+  background: #faf5eb;
+}
+.shipping-price {
+  font-weight: 700;
+  color: #c89b4a;
+}
+
+.checkout-mock-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  color: #8a8178;
+}
