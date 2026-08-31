@@ -1,6 +1,6 @@
 import React from "react";
 import { Box, Button, Container, ListItemIcon, Menu, MenuItem, Stack } from "@mui/material";
-import { NavLink } from "react-router-dom";
+import { NavLink, useHistory } from "react-router-dom";
 import Logout from "@mui/icons-material/Logout";
 import LanguageIcon from "@mui/icons-material/Language";
 import Basket from "./Basket";
@@ -11,8 +11,6 @@ import { navCopy } from "../../../lib/data/navCopy";
 const NavLinkAny = NavLink as unknown as React.ComponentType<any>;
 
 interface OtherNavbarProps {
-  setSignupOpen: (isOpen: boolean) => void;
-  setLoginOpen: (isOpen: boolean) => void;
   handleLogoutClick: (e: React.MouseEvent<HTMLElement>) => void;
   anchorEl: HTMLElement | null;
   handleCloseLogout: () => void;
@@ -20,9 +18,10 @@ interface OtherNavbarProps {
 }
 
 export default function OtherNavbar(props: OtherNavbarProps) {
-  const { setLoginOpen, handleLogoutClick, anchorEl, handleCloseLogout, handleLogoutRequest } = props;
+  const { handleLogoutClick, anchorEl, handleCloseLogout, handleLogoutRequest } = props;
   const { authMember, lang, setLang } = useGlobals();
   const t = navCopy[lang];
+  const history = useHistory();
 
   return (
     <div className="other-navbar">
@@ -73,7 +72,7 @@ export default function OtherNavbar(props: OtherNavbarProps) {
 
             {!authMember ? (
               <Box>
-                <Button variant="contained" className="login-button" onClick={() => setLoginOpen(true)}>
+                <Button variant="contained" className="login-button" onClick={() => history.push("/auth/login")}>
                   {t.login}
                 </Button>
               </Box>

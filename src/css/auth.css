@@ -1,17 +1,39 @@
-.cm-auth-modal {
+.cm-auth-page {
+  min-height: 100vh;
+  width: 100%;
+  background: #f3ede3;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 40px 20px;
+  position: relative;
+  box-sizing: border-box;
 }
 
-.cm-auth-card {
+.cm-auth-back {
+  position: absolute;
+  top: 28px;
+  left: 32px;
+  display: flex;
+  align-items: center;
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #6b6255;
+  text-decoration: none;
+  z-index: 2;
+}
+.cm-auth-back:hover {
+  color: #2b2320;
+}
+
+.cm-auth-page-card {
   width: min(760px, 100%);
   background: #fffdf9;
   border-radius: 20px;
   overflow: hidden;
   box-shadow: 0 40px 90px rgba(0, 0, 0, 0.25);
-  outline: none;
+  box-sizing: border-box;
 }
 
 .cm-auth-visual {
@@ -24,6 +46,7 @@
   flex-direction: column;
   justify-content: center;
   gap: 14px;
+  box-sizing: border-box;
 }
 
 .cm-auth-eyebrow {
@@ -54,6 +77,34 @@
   padding: 40px 36px;
   justify-content: center;
   background: #fffdf9;
+  box-sizing: border-box;
+}
+
+.cm-auth-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  background: #f3ede3;
+  border-radius: 999px;
+  padding: 4px;
+  width: fit-content;
+}
+
+.cm-auth-tab {
+  border: none;
+  background: transparent;
+  padding: 8px 22px;
+  border-radius: 999px;
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b6255;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.cm-auth-tab.active {
+  background: #2b2320;
+  color: #f3ede3;
 }
 
 .cm-auth-form-title.MuiTypography-root {
@@ -90,10 +141,14 @@
 }
 
 @media (max-width: 680px) {
-  .cm-auth-card {
+  .cm-auth-page-card {
     flex-direction: column;
   }
   .cm-auth-visual {
     padding: 28px 24px;
+  }
+  .cm-auth-back {
+    top: 16px;
+    left: 16px;
   }
 }

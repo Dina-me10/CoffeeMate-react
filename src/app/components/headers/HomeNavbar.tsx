@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Box, Button, Container, ListItemIcon, Menu, MenuItem, Stack } from "@mui/material";
-import { NavLink } from "react-router-dom";
+import { NavLink, useHistory } from "react-router-dom";
 import Logout from "@mui/icons-material/Logout";
 import LanguageIcon from "@mui/icons-material/Language";
 import Basket from "./Basket";
@@ -30,8 +30,6 @@ const heroSlides = [
 ];
 
 interface HomeNavbarProps {
-  setSignupOpen: (isOpen: boolean) => void;
-  setLoginOpen: (isOpen: boolean) => void;
   handleLogoutClick: (e: React.MouseEvent<HTMLElement>) => void;
   anchorEl: HTMLElement | null;
   handleCloseLogout: () => void;
@@ -39,8 +37,9 @@ interface HomeNavbarProps {
 }
 
 export default function HomeNavbar(props: HomeNavbarProps) {
-  const { setSignupOpen, setLoginOpen, handleLogoutClick, anchorEl, handleCloseLogout, handleLogoutRequest } = props;
+  const { handleLogoutClick, anchorEl, handleCloseLogout, handleLogoutRequest } = props;
   const { authMember, lang, setLang } = useGlobals();
+  const history = useHistory();
 
   const [slide, setSlide] = useState(0);
   const [saleOpen, setSaleOpen] = useState(false);
@@ -116,7 +115,7 @@ export default function HomeNavbar(props: HomeNavbarProps) {
 
             {!authMember ? (
               <Box>
-                <Button variant="contained" className="login-button" onClick={() => setLoginOpen(true)}>
+                <Button variant="contained" className="login-button" onClick={() => history.push("/auth/login")}>
                   {t.login}
                 </Button>
               </Box>
@@ -172,7 +171,7 @@ export default function HomeNavbar(props: HomeNavbarProps) {
             <Box className="wel-txt">— CoffeeMate</Box>
             <Box className="signup">
               {!authMember ? (
-                <Button variant="outlined" className="signup-botton" onClick={() => setSignupOpen(true)}>
+                <Button variant="outlined" className="signup-botton" onClick={() => history.push("/auth/signup")}>
                   {t.signUp}
                 </Button>
               ) : null}
