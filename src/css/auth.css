@@ -140,15 +140,63 @@
   background: #4b2e1f !important;
 }
 
+/* ===================== RESPONSIVE — PHONE (max 680px) ===================== */
+
 @media (max-width: 680px) {
-  .cm-auth-page-card {
-    flex-direction: column;
+  .cm-auth-page {
+    align-items: flex-start;
+    padding: 64px 16px 32px;
   }
-  .cm-auth-visual {
-    padding: 28px 24px;
-  }
+
   .cm-auth-back {
-    top: 16px;
+    top: 20px;
     left: 16px;
+  }
+
+  /* MUI Stack direction="row" ni bekor qilish uchun !important kerak */
+  .cm-auth-page-card {
+    flex-direction: column !important;
+    border-radius: 18px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+  }
+
+  .cm-auth-visual {
+    flex: none;
+    padding: 26px 24px;
+    gap: 6px;
+    text-align: center;
+    align-items: center;
+  }
+  .cm-auth-eyebrow {
+    font-size: 11px;
+  }
+  .cm-auth-visual-title.MuiTypography-root {
+    font-size: 24px;
+  }
+  .cm-auth-visual-text.MuiTypography-root {
+    font-size: 13px;
+    max-width: 280px;
+  }
+
+  .cm-auth-form {
+    padding: 24px 20px 28px;
+  }
+
+  .cm-auth-tabs {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .cm-auth-tab {
+    flex: 1;
+    padding: 9px 0;
+  }
+
+  .cm-auth-form-title.MuiTypography-root {
+    font-size: 20px;
+  }
+
+  .cm-auth-submit.MuiButton-root {
+    width: 100%;
+    padding: 12px 22px !important;
   }
 }
