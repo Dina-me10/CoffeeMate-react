@@ -1051,3 +1051,201 @@
     padding: 30px 22px;
   }
 }
+
+/* ================================================================= */
+/* ============ RESPONSIVE — TABLET (max 900px) ==================== */
+/* ================================================================= */
+
+@media (max-width: 900px) {
+  /* popular menu */
+  .homepage .popular-menu-frame {
+    padding: 64px 0;
+  }
+  .homepage .popular-menu-header {
+    margin-bottom: 44px;
+  }
+  .homepage .popular-menu-heading {
+    font-size: 32px;
+  }
+
+  /* advertisement */
+  .homepage .ads-frame {
+    padding: 40px 16px;
+    gap: 12px;
+  }
+  .homepage .ads-frame-inner {
+    height: 520px;
+    border-radius: 22px;
+  }
+  .homepage .ads-title {
+    font-size: 40px;
+  }
+
+  /* baristas */
+  .homepage .baristas-frame {
+    padding: 64px 0;
+  }
+  .homepage .baristas-grid {
+    justify-content: center;
+  }
+  .homepage .barista-card {
+    flex: 1 1 40%;
+  }
+
+  /* location */
+  .homepage .location-frame {
+    padding-top: 64px;
+  }
+  .homepage .location-heading {
+    font-size: 30px;
+    margin-bottom: 44px;
+  }
+}
+
+/* ================================================================= */
+/* ============ RESPONSIVE — PHONE (max 600px) ===================== */
+/* ================================================================= */
+
+@media (max-width: 600px) {
+  /* statistics: 4 boxes -> 2 x 2 grid (desktop unchanged) */
+  .homepage .static-frame {
+    height: auto;
+    padding: 28px 0;
+  }
+  .homepage .static-frame .info {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 16px;
+  }
+  .homepage .static-frame .info .static-box {
+    width: 50%;
+    height: 90px;
+  }
+  .homepage .static-frame .info .static-box .static-num {
+    font-size: 36px;
+  }
+  .homepage .static-frame .info .static-box .static-text {
+    font-size: 13px;
+    margin-top: 4px;
+  }
+
+  /* popular menu */
+  .homepage .popular-menu-frame {
+    padding: 50px 0;
+  }
+  .homepage .popular-menu-header {
+    margin-bottom: 36px;
+  }
+  .homepage .popular-menu-heading {
+    font-size: 28px;
+  }
+  .homepage .popular-menu-row {
+    gap: 28px;
+  }
+  .homepage .popular-menu-row:not(:last-of-type) {
+    margin-bottom: 48px;
+  }
+  .homepage .popular-menu-image-wrap {
+    width: 88%;
+  }
+  .homepage .popular-menu-blob,
+  .homepage .popular-menu-row.reverse .popular-menu-blob {
+    inset: 14px -10px -14px 10px;
+  }
+  .homepage .popular-menu-title {
+    font-size: 24px;
+    margin-bottom: 12px;
+  }
+  .homepage .popular-menu-text {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  /* advertisement: hide arrows (swipe works), shorter card */
+  .homepage .ads-frame {
+    padding: 30px 12px;
+    gap: 0;
+  }
+  .homepage .ads-arrow {
+    display: none !important;
+  }
+  .homepage .ads-frame-inner {
+    height: 440px;
+    border-radius: 18px;
+    border-width: 2px;
+  }
+  .homepage .ads-eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+  .homepage .ads-title {
+    font-size: 28px;
+  }
+  .homepage .ads-subtitle {
+    font-size: 14px;
+  }
+
+  /* baristas: 2 per row */
+  .homepage .baristas-frame {
+    padding: 50px 0;
+  }
+  .homepage .baristas-header {
+    margin-bottom: 36px;
+  }
+  .homepage .baristas-frame .category-title {
+    font-size: 28px;
+  }
+  .homepage .baristas-eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+  .homepage .baristas-grid {
+    gap: 28px 12px;
+  }
+  .homepage .barista-photo-wrap {
+    width: 116px;
+    height: 116px;
+    margin-bottom: 12px;
+  }
+  .homepage .barista-name {
+    font-size: 16px;
+  }
+  .homepage .barista-role {
+    font-size: 12px;
+  }
+  .homepage .baristas-frame .no-data {
+    height: 180px;
+    font-size: 20px;
+  }
+
+  /* location */
+  .homepage .location-frame {
+    padding-top: 50px;
+  }
+  .homepage .location-heading {
+    font-size: 24px;
+    margin-bottom: 32px;
+  }
+  .homepage .location-info-row {
+    gap: 28px;
+    margin-bottom: 40px;
+  }
+  .homepage .location-shop-name {
+    font-size: 19px;
+  }
+  .homepage .location-map-frame {
+    height: 260px;
+  }
+
+  /* sale popup */
+  .sale-popup-title {
+    font-size: 24px;
+  }
+  .sale-popup-sub {
+    margin-bottom: 20px;
+  }
+  .sale-popup-item-img {
+    height: 140px;
+  }
+}

@@ -571,3 +571,154 @@
 .col-2 button:hover {
   background: #d7b686;
 }
+
+/* ===================== MOBILE MENU (hamburger + drawer) ===================== */
+
+.burger-btn {
+  display: none !important;
+}
+.home-navbar .burger-btn {
+  color: #2b2320 !important;
+}
+.other-navbar .burger-btn {
+  color: #f5e9d6 !important;
+}
+
+.mobile-drawer {
+  width: 280px;
+  max-width: 85vw;
+  background: #fffdf9 !important;
+  padding: 18px 24px 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-drawer-head {
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.mobile-drawer-logo {
+  width: 140px;
+  height: auto;
+}
+.mobile-drawer-close {
+  color: #2b2320 !important;
+}
+
+.mobile-drawer-links a {
+  text-decoration: none;
+  font-family: "Fraunces", serif;
+  font-size: 20px;
+  color: #2b2320;
+  padding: 14px 0;
+  border-bottom: 1px solid #f0e6d6;
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+.mobile-drawer-links a:hover {
+  color: #c89b4a;
+  padding-left: 6px;
+}
+.mobile-drawer-links a.active-link {
+  color: #c89b4a;
+}
+
+.mobile-drawer-bottom {
+  margin-top: auto;
+  padding-top: 28px;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.mobile-drawer-login {
+  width: 100%;
+  background-color: #2e1b12 !important;
+  color: #f5e9d6 !important;
+  font-weight: 600 !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  padding: 10px !important;
+}
+.mobile-drawer-login:hover {
+  background-color: #4b2e1f !important;
+}
+
+.mobile-drawer-logout {
+  width: 100%;
+  border: 1px solid #2e1b12 !important;
+  color: #2e1b12 !important;
+  font-weight: 600 !important;
+  border-radius: 999px !important;
+  padding: 10px !important;
+}
+
+/* ===================== RESPONSIVE — TABLET & PHONE (max 900px) ===================== */
+
+@media (max-width: 900px) {
+  .burger-btn {
+    display: inline-flex !important;
+  }
+  .nav-desktop {
+    display: none !important;
+  }
+
+  .home-navbar .top-nav .links,
+  .other-navbar .links {
+    gap: 6px;
+  }
+
+  .brand-logo {
+    width: 150px;
+    height: 60px;
+    margin-top: 8px;
+  }
+
+  .home-navbar .top-nav-container {
+    height: 64px;
+  }
+  .other-navbar .top-nav-container {
+    height: 72px;
+  }
+
+  .other-navbar .hero-image-small {
+    height: 300px;
+    background-attachment: scroll;
+  }
+}
+
+/* ===================== RESPONSIVE — PHONE (max 600px) ===================== */
+
+@media (max-width: 600px) {
+  .home-navbar .hero-image {
+    height: 460px;
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+  .home-navbar .header-frame {
+    padding: 28px 22px;
+    max-width: 100%;
+  }
+  .home-navbar .head-main-txt {
+    font-size: 22px;
+  }
+  .home-navbar .wel-txt {
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+  .home-navbar .signup-botton {
+    padding: 10px 24px !important;
+  }
+
+  .sale-floating-badge {
+    width: 68px;
+    height: 68px;
+    top: 14px;
+    right: 14px;
+  }
+  .sale-floating-badge strong {
+    font-size: 15px;
+  }
+  .sale-floating-badge em {
+    display: none;
+  }
+}

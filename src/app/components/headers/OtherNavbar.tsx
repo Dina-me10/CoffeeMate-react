@@ -4,6 +4,7 @@ import { NavLink, useHistory } from "react-router-dom";
 import Logout from "@mui/icons-material/Logout";
 import LanguageIcon from "@mui/icons-material/Language";
 import Basket from "./Basket";
+import MobileMenu from "./MobileMenu";
 import { useGlobals } from "../../hooks/useGlobals";
 import { serverApi } from "../../../lib/config";
 import { navCopy } from "../../../lib/data/navCopy";
@@ -33,31 +34,31 @@ export default function OtherNavbar(props: OtherNavbarProps) {
             </NavLinkAny>
           </Box>
           <Stack className="links" direction="row">
-            <Box className="hover-line">
+            <Box className="hover-line nav-desktop">
               <NavLinkAny to="/" exact activeClassName="active-link">
                 {t.home}
               </NavLinkAny>
             </Box>
-            <Box className="hover-line">
+            <Box className="hover-line nav-desktop">
               <NavLinkAny to="/products" activeClassName="active-link">
                 {t.products}
               </NavLinkAny>
             </Box>
             {authMember ? (
-              <Box className="hover-line">
+              <Box className="hover-line nav-desktop">
                 <NavLinkAny to="/orders" activeClassName="active-link">
                   {t.orders}
                 </NavLinkAny>
               </Box>
             ) : null}
             {authMember ? (
-              <Box className="hover-line">
+              <Box className="hover-line nav-desktop">
                 <NavLinkAny to="/member-page" activeClassName="active-link">
                   {t.myPage}
                 </NavLinkAny>
               </Box>
             ) : null}
-            <Box className="hover-line">
+            <Box className="hover-line nav-desktop">
               <NavLinkAny to="/help" activeClassName="active-link">
                 {t.help}
               </NavLinkAny>
@@ -65,13 +66,13 @@ export default function OtherNavbar(props: OtherNavbarProps) {
 
             <Basket />
 
-            <button className="lang-toggle" onClick={() => setLang(lang === "en" ? "ko" : "en")}>
+            <button className="lang-toggle nav-desktop" onClick={() => setLang(lang === "en" ? "ko" : "en")}>
               <LanguageIcon fontSize="small" />
               {lang === "en" ? "EN" : "한국어"}
             </button>
 
             {!authMember ? (
-              <Box>
+              <Box className="nav-desktop">
                 <Button variant="contained" className="login-button" onClick={() => history.push("/auth/login")}>
                   {t.login}
                 </Button>
@@ -84,6 +85,9 @@ export default function OtherNavbar(props: OtherNavbarProps) {
                 onClick={handleLogoutClick}
               />
             )}
+
+            {/* MOBILE: hamburger + drawer */}
+            <MobileMenu handleLogoutRequest={handleLogoutRequest} />
 
             <Menu
               anchorEl={anchorEl}
