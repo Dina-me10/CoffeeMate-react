@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    { "source": "/member/:path*", "destination": "https://coffeemate.onrender.com/member/:path*" },
+    { "source": "/product/:path*", "destination": "https://coffeemate.onrender.com/product/:path*" },
+    { "source": "/order/:path*", "destination": "https://coffeemate.onrender.com/order/:path*" },
+    { "source": "/uploads/:path*", "destination": "https://coffeemate.onrender.com/uploads/:path*" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

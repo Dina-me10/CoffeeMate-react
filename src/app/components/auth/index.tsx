@@ -1,6 +1,8 @@
-import React, { useState } from "react";
-import { Backdrop, Box, Button, Fade, Modal, Stack, TextField, Typography } from "@mui/material";
+import React, { useEffect, useState } from "react";
+import { Box, Button, Stack, TextField, Typography } from "@mui/material";
 import LoginIcon from "@mui/icons-material/Login";
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import { useHistory, useParams, NavLink } from "react-router-dom";
 import { T } from "../../../lib/types/common";
 import { Messages } from "../../../lib/config";
 import { LoginInput, MemberInput } from "../../../lib/types/member";
@@ -10,27 +12,31 @@ import { sweetErrorHandling } from "../../../lib/sweetAlert";
 import { useGlobals } from "../../hooks/useGlobals";
 import "../../../css/auth.css";
 
-interface AuthenticationModalProps {
-  signupOpen: boolean;
-  loginOpen: boolean;
-  handleSignupClose: () => void;
-  handleLoginClose: () => void;
-}
+const NavLinkAny = NavLink as unknown as React.ComponentType<any>;
 
-export default function AuthenticationModal(props: AuthenticationModalProps) {
-  const { signupOpen, loginOpen, handleSignupClose, handleLoginClose } = props;
+export default function AuthPage() {
+  const { mode } = useParams<{ mode?: string }>();
+  const history = useHistory();
+  const isSignup = mode === "signup";
+  const { setAuthMember } = useGlobals();
+
   const [memberNick, setMemberNick] = useState<string>("");
   const [memberPhone, setMemberPhone] = useState<string>("");
   const [memberPassword, setMemberPassword] = useState<string>("");
-  const { setAuthMember } = useGlobals();
+
+  useEffect(() => {
+    setMemberNick("");
+    setMemberPhone("");
+    setMemberPassword("");
+  }, [isSignup]);
 
   const handleUsername = (e: T) => setMemberNick(e.target.value);
   const handlePhone = (e: T) => setMemberPhone(e.target.value);
   const handlePassword = (e: T) => setMemberPassword(e.target.value);
 
   const handlePasswordKeyDown = (e: T) => {
-    if (e.key === "Enter" && signupOpen) handleSignupRequest().then();
-    else if (e.key === "Enter" && loginOpen) handleLoginRequest().then();
+    if (e.key === "Enter" && isSignup) handleSignupRequest().then();
+    else if (e.key === "Enter" && !isSignup) handleLoginRequest().then();
   };
 
   const handleSignupRequest = async () => {
@@ -49,10 +55,9 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
       const member = new MemberService();
       const result = await member.signup(signupInput);
       setAuthMember(result);
-      handleSignupClose();
+      history.push("/");
     } catch (err) {
       console.log(err);
-      handleSignupClose();
       sweetErrorHandling(err).then();
     }
   };
@@ -67,90 +72,64 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
       const member = new MemberService();
       const result = await member.login(loginInput);
       setAuthMember(result);
-      handleLoginClose();
+      history.push("/");
     } catch (err) {
       console.log(err);
-      handleLoginClose();
       sweetErrorHandling(err).then();
     }
   };
 
   return (
-    <div>
-      <Modal
-        className="cm-auth-modal"
-        open={signupOpen}
-        onClose={handleSignupClose}
-        closeAfterTransition
-        slots={{ backdrop: Backdrop }}
-        slotProps={{ backdrop: { timeout: 400 } }}
-      >
-        <Fade in={signupOpen}>
-          <Stack direction="row" className="cm-auth-card">
-            <Box className="cm-auth-visual">
-              <span className="cm-auth-eyebrow">Welcome to the table</span>
-              <Typography className="cm-auth-visual-title">Join CoffeeMate</Typography>
-              <Typography className="cm-auth-visual-text">
-                Earn points on every cup, save your favorite order, and skip the line.
-              </Typography>
-            </Box>
-            <Stack className="cm-auth-form">
-              <Typography className="cm-auth-form-title">Create account</Typography>
-              <TextField label="Username" variant="outlined" fullWidth margin="normal" onChange={handleUsername} />
-              <TextField label="Phone number" variant="outlined" fullWidth margin="normal" onChange={handlePhone} />
-              <TextField
-                label="Password"
-                type="password"
-                variant="outlined"
-                fullWidth
-                margin="normal"
-                onChange={handlePassword}
-                onKeyDown={handlePasswordKeyDown}
-              />
-              <Button className="cm-auth-submit" variant="contained" onClick={handleSignupRequest}>
-                <LoginIcon sx={{ mr: 1 }} fontSize="small" />
-                Sign up
-              </Button>
-            </Stack>
-          </Stack>
-        </Fade>
-      </Modal>
+    <div className="cm-auth-page">
+      <NavLinkAny to="/" className="cm-auth-back">
+        <ArrowBackIcon fontSize="small" sx={{ mr: 1 }} />
+        Back to home
+      </NavLinkAny>
 
-      <Modal
-        className="cm-auth-modal"
-        open={loginOpen}
-        onClose={handleLoginClose}
-        closeAfterTransition
-        slots={{ backdrop: Backdrop }}
-        slotProps={{ backdrop: { timeout: 400 } }}
-      >
-        <Fade in={loginOpen}>
-          <Stack direction="row" className="cm-auth-card cm-auth-card-login">
-            <Box className="cm-auth-visual">
-              <span className="cm-auth-eyebrow">Good to see you</span>
-              <Typography className="cm-auth-visual-title">Welcome back</Typography>
-              <Typography className="cm-auth-visual-text">Your usual is waiting.</Typography>
-            </Box>
-            <Stack className="cm-auth-form">
-              <Typography className="cm-auth-form-title">Log in</Typography>
-              <TextField label="Username" variant="outlined" fullWidth margin="normal" onChange={handleUsername} />
-              <TextField
-                label="Password"
-                type="password"
-                variant="outlined"
-                fullWidth
-                margin="normal"
-                onChange={handlePassword}
-                onKeyDown={handlePasswordKeyDown}
-              />
-              <Button className="cm-auth-submit" variant="contained" onClick={handleLoginRequest}>
-                <LoginIcon sx={{ mr: 1 }} fontSize="small" />
-                Log in
-              </Button>
-            </Stack>
-          </Stack>
-        </Fade>
-      </Modal>
+      <Stack direction="row" className="cm-auth-page-card">
+        <Box className="cm-auth-visual">
+          <span className="cm-auth-eyebrow">{isSignup ? "Welcome to the table" : "Good to see you"}</span>
+          <Typography className="cm-auth-visual-title">{isSignup ? "Join CoffeeMate" : "Welcome back"}</Typography>
+          <Typography className="cm-auth-visual-text">
+            {isSignup
+              ? "Earn points on every cup, save your favorite order, and skip the line."
+              : "Your usual is waiting."}
+          </Typography>
+        </Box>
+
+        <Stack className="cm-auth-form">
+          <div className="cm-auth-tabs">
+            <button className={`cm-auth-tab ${!isSignup ? "active" : ""}`} onClick={() => history.push("/auth/login")}>
+              Login
+            </button>
+            <button className={`cm-auth-tab ${isSignup ? "active" : ""}`} onClick={() => history.push("/auth/signup")}>
+              Signup
+            </button>
+          </div>
+
+          <Typography className="cm-auth-form-title">{isSignup ? "Create account" : "Log in"}</Typography>
+
+          <TextField label="Username" variant="outlined" fullWidth margin="normal" value={memberNick} onChange={handleUsername} />
+          {isSignup ? (
+            <TextField label="Phone number" variant="outlined" fullWidth margin="normal" value={memberPhone} onChange={handlePhone} />
+          ) : null}
+          <TextField
+            label="Password"
+            type="password"
+            variant="outlined"
+            fullWidth
+            margin="normal"
+            value={memberPassword}
+            onChange={handlePassword}
+            onKeyDown={handlePasswordKeyDown}
+          />
+
+          <Button className="cm-auth-submit" variant="contained" onClick={isSignup ? handleSignupRequest : handleLoginRequest}>
+            <LoginIcon sx={{ mr: 1 }} fontSize="small" />
+            {isSignup ? "Sign up" : "Log in"}
+          </Button>
+        </Stack>
+      </Stack>
     </div>
   );
 }
